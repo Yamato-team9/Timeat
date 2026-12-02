@@ -732,7 +732,7 @@
     {
         "id": 91,
         "name": "ビビン麺",
-        "tags": ["egg", "yasai", "noodles", "yuderu", "karai", "amame", "suppai", "korean", "冷麺", "ゆで卵", "きゅうり", "キムチ", "コチュジャン", "酢", "砂糖", "ごま油", "卵"],
+        "tags": ["yasai", "noodles", "yuderu", "karai", "amame", "suppai", "korean", "冷麺", "ゆで卵", "きゅうり", "キムチ", "コチュジャン", "酢", "砂糖", "ごま油", "卵"],
         "image": "photo/ビビン麺.jpg",
         "summary": "コシのある冷たい麺に甘酸っぱくピリ辛なコチュジャンタレを絡めて食べる韓国の定番麺料理です。"
     },
