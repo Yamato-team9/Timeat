@@ -109,10 +109,78 @@ h1{
     color:#2c2520;
 }
 
-/* カード */
+/* ▼ ジャンルタブバー ▼ */
+.tab-bar-wrapper{
+    background:#ffffff;
+    border-bottom:2px solid #efeae2;
+    position:sticky;
+    top:74px;
+    z-index:90;
+}
+
+.tab-bar{
+    max-width:800px;
+    margin:0 auto;
+    padding:10px 15px;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+}
+
+.tab-bar::-webkit-scrollbar{
+    display:none;
+}
+
+.tab-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 15px;
+    border:2px solid #e6dfd5;
+    border-radius:9999px;
+    background:#faf7f2;
+    color:#5c5047;
+    font-family:inherit;
+    font-size:0.88rem;
+    font-weight:bold;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:all 0.15s ease;
+    flex-shrink:0;
+}
+
+.tab-btn:hover{
+    background:#f1f8f4;
+    border-color:#9bc9ad;
+    color:#2c5e3f;
+}
+
+.tab-btn.active{
+    background:#3f8f5c;
+    border-color:#3f8f5c;
+    color:#ffffff;
+    box-shadow:0 2px 0 #2e6d45;
+}
+
+.tab-count{
+    display:inline-block;
+    padding:1px 7px;
+    border-radius:9999px;
+    font-size:0.75rem;
+    background:rgba(44, 37, 32, 0.08);
+    color:inherit;
+}
+
+.tab-btn.active .tab-count{
+    background:rgba(255, 255, 255, 0.25);
+}
+
+/* カード一覧 */
 .container{
     max-width:800px;
-    margin:20px auto;
+    margin:16px auto 40px;
     padding:15px;
 }
 
@@ -124,6 +192,27 @@ h1{
     padding:20px;
     margin-bottom:18px;
     box-shadow:0 4px 0 #e8e1d7;
+    animation:fadeIn 0.2s ease;
+}
+
+.tip-card.hidden{
+    display:none;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(4px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.tip-category-badge{
+    display:inline-block;
+    font-size:0.74rem;
+    font-weight:bold;
+    padding:3px 10px;
+    border-radius:9999px;
+    background:#eef7f1;
+    color:#2e6d45;
+    margin-bottom:8px;
 }
 
 .tip-card h2{
@@ -157,9 +246,29 @@ h1{
     <h1>🥬 料理の豆知識</h1>
 </header>
 
-<div class="container">
+<!-- ▼ ジャンル切り替えタブ ▼ -->
+<nav class="tab-bar-wrapper" aria-label="豆知識ジャンル">
+    <div class="tab-bar" id="tab-bar">
+        <button type="button" class="tab-btn active" data-filter="all">
+            すべて <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-filter="prep">
+            🔪 調理・下ごしらえ <span class="tab-count" id="count-prep">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-filter="storage">
+            🥬 保存のコツ <span class="tab-count" id="count-storage">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-filter="select">
+            🔍 食材の見分け方 <span class="tab-count" id="count-select">0</span>
+        </button>
+    </div>
+</nav>
 
-    <div class="tip-card">
+<div class="container" id="tip-list">
+
+    <!-- ==================== 🔪 調理・下ごしらえ ==================== -->
+    <div class="tip-card" data-category="prep">
+        <span class="tip-category-badge">🔪 調理・下ごしらえ</span>
         <h2>🔪 玉ねぎのみじん切り</h2>
         <p>
             玉ねぎは根元を残したまま切ると、
@@ -168,7 +277,8 @@ h1{
         </p>
     </div>
 
-    <div class="tip-card">
+    <div class="tip-card" data-category="prep">
+        <span class="tip-category-badge">🔪 調理・下ごしらえ</span>
         <h2>🥩 肉を柔らかくするコツ</h2>
         <p>
             焼く30分前に冷蔵庫から出して常温に近づけると、
@@ -176,7 +286,8 @@ h1{
         </p>
     </div>
 
-    <div class="tip-card">
+    <div class="tip-card" data-category="prep">
+        <span class="tip-category-badge">🔪 調理・下ごしらえ</span>
         <h2>🥔 じゃがいもの変色防止</h2>
         <p>
             切ったじゃがいもは水に5分ほどさらすことで、
@@ -184,39 +295,8 @@ h1{
         </p>
     </div>
 
-    <div class="tip-card">
-        <h2>🥬 キャベツの保存方法</h2>
-        <p>
-            芯をくり抜き、湿らせたキッチンペーパーを詰めて
-            冷蔵保存すると長持ちします。
-        </p>
-    </div>
-
-    <div class="tip-card">
-        <h2>🥬 ほうれん草の保存方法</h2>
-        <p>
-            湿らせたキッチンペーパーで包み、ポリ袋に入れて根元を下にし、
-            野菜室に立てて保存すると長持ちします。
-        </p>
-    </div>
-
-    <div class="tip-card">
-        <h2>🥚 卵の鮮度チェック</h2>
-        <p>
-            水に入れて沈む卵は新鮮です。
-            浮いてくる卵は鮮度が落ちています。
-        </p>
-    </div>
-
-    <div class="tip-card">
-        <h2>🍅 トマトの糖度チェック</h2>
-        <p>
-            水に入れて沈むトマトは甘いです。
-            浮いてくるトマトは甘みが少ないです。
-        </p>
-    </div>
-
-    <div class="tip-card">
+    <div class="tip-card" data-category="prep">
+        <span class="tip-category-badge">🔪 調理・下ごしらえ</span>
         <h2>🧄 にんにくの匂い対策</h2>
         <p>
             手についたにんにくの匂いは、
@@ -224,11 +304,192 @@ h1{
         </p>
     </div>
 
-    <div class="tip-card">
+    <div class="tip-card" data-category="prep">
+        <span class="tip-category-badge">🔪 調理・下ごしらえ</span>
         <h2>料理の「さしすせそ」の順番</h2>
         <p>
             さ(砂糖)し(塩)す(酢)せ(醤油)そ(味噌)の順に入れると
             料理の味がなじみやすくなる。
+        </p>
+    </div>
+
+    <!-- ==================== 🥬 保存のコツ ==================== -->
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>🥬 キャベツの保存方法</h2>
+        <p>
+            芯を包丁でくり抜き、そこに水で湿らせたキッチンペーパーを詰めてポリ袋に入れ、芯を下にして野菜室へ。成長を止めることで約2〜3週間シャキシャキのまま保存できる。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>🥬 ほうれん草・小松菜の保存方法</h2>
+        <p>
+            湿らせた新聞紙やキッチンペーパーで根元を中心に包み、ポリ袋に入れて野菜室に「立てて」保存する。寝かせると起き上がろうとしてエネルギーを使い、栄養も鮮度も落ちやすくなる。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>レタスを長持ちさせる保存法</h2>
+        <p>
+            芯の切り口に小麦粉を薄くまぶすか、湿らせたキッチンペーパーを当ててポリ袋に入れ、芯を下にして野菜室へ。切り口の変色と水分蒸発を防いで鮮度を保てる。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>トマトを美味しく保存する方法</h2>
+        <p>
+            青い部分は常温で追熟させ、完熟したらヘタを下にしてキッチンペーパーで1個ずつ包み、ポリ袋に入れて野菜室へ。ヘタを下に向けると重みで潰れにくくなる。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>もやしをシャキシャキのまま保存する方法</h2>
+        <p>
+            袋に爪楊枝で2〜3か所小さな穴を開け、野菜室ではなく温度の低い「冷蔵室（チルド室）」で保存する。呼吸を助けて冷やすことで傷みにくくなり4〜5日長持ちする。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>きのこ類は冷凍すると旨味がアップ</h2>
+        <p>
+            しめじやえのきは石づきを取ってほぐし、洗わずに保存袋へ入れてそのまま冷凍する。冷凍することで細胞が壊れ、加熱したときに旨味成分がより多く引き出される。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>きゅうり・なすの低温障害を防ぐ保存法</h2>
+        <p>
+            冷えすぎると傷みやすいため、1本ずつキッチンペーパーで包んでからポリ袋に入れ、ヘタを上にして立てて野菜室へ。水滴がつかないようにすると約1〜2週間鮮度を保てる。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>長ねぎをみずみずしく長持ちさせる方法</h2>
+        <p>
+            白い部分と緑の部分の境目で切り分け、湿らせたキッチンペーパーで包んでポリ袋に入れ、野菜室に立てて保存する。畑で育っていたときと同じ姿勢にすると栄養を消耗しにくい。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>にんじん・大根の水分を逃さない保存法</h2>
+        <p>
+            葉がついている場合はすぐに切り落とし、1本ずつキッチンペーパーで包んでポリ袋に入れ、立てて野菜室へ。使いかけは切り口にぴったりラップを密着させると乾燥を防げる。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="storage">
+        <span class="tip-category-badge">🥬 保存のコツ</span>
+        <h2>じゃがいも・玉ねぎの正しい常温保存</h2>
+        <p>
+            湿気と光に弱いため、1個ずつ新聞紙に包んで風通しの良い冷暗所で保存する。じゃがいもは「りんご」を1個一緒に入れておくと、りんごが出すエチレンガスで発芽を抑えられる。
+        </p>
+    </div>
+
+    <!-- ==================== 🔍 食材の見分け方 ==================== -->
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>🥚 卵の鮮度チェック</h2>
+        <p>
+            水に入れて沈む卵は新鮮です。
+            浮いてくる卵は鮮度が落ちています。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>🍅 トマトの糖度チェック</h2>
+        <p>
+            水に入れて沈むトマトは甘いです。
+            浮いてくるトマトは甘みが少ないです。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいキャベツの見分け方</h2>
+        <p>
+            ずっしりと重みがあり、外側の葉が濃い緑色でみずみずしくハリがあるものを選ぶと甘みが強い。芯の切り口が白く、500円玉くらいの大きさのものが新鮮な証拠。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいトマトの見分け方</h2>
+        <p>
+            ヘタが濃い緑色でピンと反り返っており、お尻の「スターマーク（放射状の線）」がくっきり伸びているものは糖度が高い。皮にツヤとハリがあり、重みがあるものが甘い。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しい玉ねぎの見分け方</h2>
+        <p>
+            皮がよく乾燥してツヤがあり、頭の部分が固く締まっているものを選ぶ。芽が出ておらず、持ったときにずっしりと重みがあるものほどみずみずしくて甘い。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいにんじんの見分け方</h2>
+        <p>
+            オレンジ色が濃く鮮やかで、表面がなめらかなものが甘い。ヘタの軸（切り口）が小さいものほど芯が細く、筋っぽさがなくて柔らかい。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいじゃがいもの見分け方</h2>
+        <p>
+            全体的にふっくらと丸みがあり、皮にシワや傷が少ないものを選ぶ。芽が出ていたり皮が緑色に変色しているものは避け、ずっしり重いものがホクホクして美味しい。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいきゅうりの見分け方</h2>
+        <p>
+            太さが均一で、表面のイボがチクチクと尖っているものが新鮮。濃い緑色でツヤがあり、持ったときにハリと弾力があるものを選ぶとシャキシャキ食感が楽しめる。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいなすの見分け方</h2>
+        <p>
+            皮が濃い黒紫色でツヤがあり、ヘタの切り口がみずみずしいものを選ぶ。ガクの下にあるトゲがチクチクと鋭く尖っているものほど収穫したてで新鮮。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいピーマンの見分け方</h2>
+        <p>
+            全体的にふっくらと肉厚でツヤがあり、ヘタが緑色で切り口が変色していないものが新鮮。肩が張っていて色が濃いものほど苦味が少なく甘い。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しい大根の見分け方</h2>
+        <p>
+            肌が白くツヤがあり、ひげ根の穴が少なく一直線に並んでいるものは筋が少なくて甘い。葉の切り口がみずみずしく、持ったときにずっしり重いものを選ぶ。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="select">
+        <span class="tip-category-badge">🔍 食材の見分け方</span>
+        <h2>美味しいほうれん草の見分け方</h2>
+        <p>
+            葉が肉厚で濃い緑色をしており、根元の赤みが鮮やかなものほど甘みが強い。葉先までピンとハリがあり、茎が太すぎないものが柔らかく美味しい。
         </p>
     </div>
 
@@ -240,15 +501,52 @@ h1{
     const hamburgerBtn = document.getElementById('hamburger-btn');
 
     hamburgerBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      hamburgerWrapper.classList.toggle('open');
+        e.stopPropagation();
+        hamburgerWrapper.classList.toggle('open');
     });
 
     document.addEventListener('click', (e) => {
-      if (!hamburgerWrapper.contains(e.target)) {
-        hamburgerWrapper.classList.remove('open');
-      }
+        if (!hamburgerWrapper.contains(e.target)) {
+            hamburgerWrapper.classList.remove('open');
+        }
     });
+
+    // ▼ ジャンル別タブ切り替え＆件数カウント ▼
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tipCards = document.querySelectorAll('.tip-card');
+
+    function updateTabCounts() {
+        const counts = { all: tipCards.length, prep: 0, storage: 0, select: 0 };
+        tipCards.forEach(card => {
+            const cat = card.dataset.category;
+            if (counts[cat] !== undefined) counts[cat]++;
+        });
+        document.getElementById('count-all').textContent = counts.all;
+        document.getElementById('count-prep').textContent = counts.prep;
+        document.getElementById('count-storage').textContent = counts.storage;
+        document.getElementById('count-select').textContent = counts.select;
+    }
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+
+            tabButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            tipCards.forEach(card => {
+                if (filter === 'all' || card.dataset.category === filter) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+
+    updateTabCounts();
 </script>
 
 </body>
