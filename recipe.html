@@ -20,7 +20,7 @@
             margin: 0 auto;
         }
 
-        /* ▼ ヘッダー＆ハンバーガーメニュー（レシピモード配色） ▼ */
+        /* ▼ ヘッダー＆ハンバーガーメニュー＆設定ボタン（レシピモード配色） ▼ */
         .top-bar {
             display: flex;
             align-items: center;
@@ -36,18 +36,14 @@
             flex-grow: 1;
         }
 
-        .header-spacer {
-            width: 44px;
-            flex-shrink: 0;
-        }
-
         .hamburger-wrapper {
             position: relative;
             z-index: 200;
             flex-shrink: 0;
         }
 
-        .hamburger-btn {
+        .hamburger-btn,
+        .setting-btn {
             width: 44px;
             height: 44px;
             font-size: 1.4rem;
@@ -61,9 +57,11 @@
             color: #422b08;
             box-shadow: 0 2px 6px rgba(66, 43, 8, 0.08);
             transition: background-color 0.2s;
+            flex-shrink: 0;
         }
 
-        .hamburger-btn:hover {
+        .hamburger-btn:hover,
+        .setting-btn:hover {
             background-color: #fff0c2;
         }
 
@@ -115,6 +113,22 @@
         }
         /* ▲ ハンバーガーメニューここまで ▲ */
 
+        /* アレルギー設定中ステータスバナー */
+        .allergy-banner {
+            display: none;
+            margin: 0 0 14px;
+            padding: 10px 14px;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            border-radius: 10px;
+            color: #b91c1c;
+            font-size: 0.84rem;
+            font-weight: bold;
+        }
+        .allergy-banner.active {
+            display: block;
+        }
+
         h2 {
             font-size: 1rem;
             margin: 16px 0 8px;
@@ -128,7 +142,7 @@
             gap: 8px;
         }
 
-        input {
+        input[type="text"] {
             flex: 1;
             min-width: 0;
             padding: 12px;
@@ -312,6 +326,11 @@
             font-size: 1.6rem;
             cursor: pointer;
             color: #6b7280;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #111;
         }
 
         .modal-body {
@@ -320,8 +339,9 @@
             overflow-wrap: anywhere;
         }
 
-        /* レシピカード */
+        /* レシピカード（アキネーターモード共通スタイル） */
         .recipe-card {
+            position: relative;
             display: flex;
             align-items: center;
             width: 100%;
@@ -333,6 +353,7 @@
             cursor: pointer;
             text-align: left;
             font: inherit;
+            color: inherit;
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
@@ -349,6 +370,7 @@
             object-fit: cover;
             margin-right: 14px;
             flex-shrink: 0;
+            background-color: #e5e7eb;
         }
 
         /* 洗練された料理サムネイルアイコン（AI提案用） */
@@ -393,6 +415,23 @@
             margin-bottom: 4px;
         }
 
+        .site-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
+        .external-arrow {
+            font-size: 1.25rem;
+            color: #9ca3af;
+            margin-left: 8px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
         .recipe-card-info {
             flex-grow: 1;
             min-width: 0;
@@ -402,19 +441,151 @@
             font-size: 1.05rem;
             font-weight: bold;
             color: #111;
-            margin-bottom: 4px;
+            margin: 0 0 4px;
         }
 
-        .recipe-card-summary {
+        .recipe-card-summary-mobile {
             font-size: 0.8rem;
             color: #4b5563;
+            margin-bottom: 4px;
         }
 
         .recipe-card-tags {
             font-size: 0.8rem;
             color: #a65c00;
             font-weight: bold;
-            margin-top: 4px;
+            margin-top: 2px;
+        }
+
+        .recipe-card-match-info {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #d97706;
+            margin-top: 3px;
+        }
+
+        /* ホバープレビュー（PC幅のみ表示・アキネーターモード共通） */
+        .hover-preview {
+            display: none;
+        }
+        @media (min-width: 640px) {
+            .recipe-card-summary-mobile {
+                display: none;
+            }
+            .hover-preview {
+                position: absolute;
+                top: 50%;
+                right: 16px;
+                transform: translateY(-50%);
+                width: 240px;
+                padding: 8px 12px;
+                background: rgba(66, 43, 8, 0.94);
+                color: #ffffff;
+                font-size: 0.8rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                pointer-events: none;
+                z-index: 20;
+            }
+            .recipe-card:hover .hover-preview {
+                display: block;
+            }
+        }
+
+        /* ▼ アレルギー注意バッジ ▼ */
+        .allergy-warning-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .allergy-warning-badge {
+            display: inline-block;
+            background-color: #fef2f2;
+            border: 1px solid #f87171;
+            color: #dc2626;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* ▼ アレルギー設定ポップアップカード ▼ */
+        .setting-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        .setting-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: #fff0c2;
+            border-bottom: 1px solid #fde68a;
+        }
+        .setting-card-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #422b08;
+        }
+        .setting-card-body {
+            padding: 20px;
+        }
+        .setting-desc {
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin: 0 0 14px;
+            line-height: 1.5;
+        }
+        .allergy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .allergy-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #374151;
+            transition: all 0.15s;
+            user-select: none;
+        }
+        .allergy-item:has(input:checked) {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+        .allergy-item input {
+            accent-color: #ef4444;
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+        .save-setting-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ffad20;
+            color: #422b08;
+            border: 1px solid #d69119;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .save-setting-btn:hover {
+            background: #e89a15;
         }
 
         .detail-img {
@@ -445,6 +616,10 @@
             cursor: pointer;
             font-weight: bold;
             margin-bottom: 16px;
+        }
+
+        .back-btn:hover {
+            background-color: #d1d5db;
         }
 
         .external-search-box {
@@ -495,8 +670,11 @@
             </div>
         </div>
         <h1>🍳 レシピモード</h1>
-        <div class="header-spacer"></div>
+        <button type="button" class="setting-btn" id="open-setting-btn" aria-label="アレルギー設定">⚙</button>
     </header>
+
+    <!-- 設定中のアレルギー表示バナー -->
+    <div id="allergy-banner" class="allergy-banner"></div>
 
     <p>使いたい食材から今日の献立を探そう！</p>
 
@@ -532,6 +710,7 @@
 
     <p id="status" role="status">レシピデータを読み込み中...</p>
 
+    <!-- 検索結果・詳細モーダル -->
     <div id="modal" class="modal-overlay"
         role="dialog" aria-modal="true"
         aria-labelledby="modal-title">
@@ -542,6 +721,30 @@
                 <button id="close-modal" class="close-btn" aria-label="閉じる">×</button>
             </div>
             <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ▼ アレルギー設定ポップアップカード ▼ -->
+    <div id="setting-modal" class="modal-overlay">
+        <div class="setting-card">
+            <div class="setting-card-header">
+                <h3>⚠️ アレルギー食材設定</h3>
+                <button type="button" class="close-btn" id="close-setting-btn" aria-label="閉じる">&times;</button>
+            </div>
+            <div class="setting-card-body">
+                <p class="setting-desc">注意したいアレルギー食材にチェックを入れてください（ホーム画面・アキネーターモードと共通で自動保存されます）。</p>
+                <div class="allergy-grid" id="allergy-list">
+                    <label class="allergy-item"><input type="checkbox" value="卵"> 🥚 卵</label>
+                    <label class="allergy-item"><input type="checkbox" value="乳製品"> 🥛 乳製品</label>
+                    <label class="allergy-item"><input type="checkbox" value="小麦"> 🌾 小麦</label>
+                    <label class="allergy-item"><input type="checkbox" value="えび"> 🦐 えび</label>
+                    <label class="allergy-item"><input type="checkbox" value="かに"> 🦀 かに</label>
+                    <label class="allergy-item"><input type="checkbox" value="そば"> 🍜 そば</label>
+                    <label class="allergy-item"><input type="checkbox" value="落花生"> 🥜 落花生</label>
+                    <label class="allergy-item"><input type="checkbox" value="大豆"> 🫘 大豆</label>
+                </div>
+                <button type="button" class="save-setting-btn" id="save-setting-btn">設定を保存して閉じる</button>
+            </div>
         </div>
     </div>
 
@@ -566,12 +769,123 @@
             }
         });
 
+        // ========================================
+        // アレルギー設定の読み込み・保存・照合（index / test5 共通）
+        // ========================================
+        const settingModal = document.getElementById('setting-modal');
+        const openSettingBtn = document.getElementById('open-setting-btn');
+        const closeSettingBtn = document.getElementById('close-setting-btn');
+        const saveSettingBtn = document.getElementById('save-setting-btn');
+        const allergyBanner = document.getElementById('allergy-banner');
+        const allergyCheckboxes = document.querySelectorAll('#allergy-list input[type="checkbox"]');
+
+        function updateAllergyBanner(list) {
+            if (list.length > 0) {
+                allergyBanner.textContent = `⚠️ アレルギー設定中：${list.join(' / ')}`;
+                allergyBanner.classList.add('active');
+            } else {
+                allergyBanner.classList.remove('active');
+            }
+        }
+
+        function loadAllergies() {
+            const saved = JSON.parse(localStorage.getItem('userAllergies') || '[]');
+            allergyCheckboxes.forEach(cb => {
+                cb.checked = saved.includes(cb.value);
+            });
+            updateAllergyBanner(saved);
+        }
+
+        function saveAllergies() {
+            const selectedAllergies = Array.from(allergyCheckboxes)
+                .filter(cb => cb.checked)
+                .map(cb => cb.value);
+            localStorage.setItem('userAllergies', JSON.stringify(selectedAllergies));
+            updateAllergyBanner(selectedAllergies);
+
+            // 結果モーダルが開いていて一覧表示中であれば即時再描画
+            if ($('modal').classList.contains('open') && currentModalView === 'results') {
+                showResults();
+            }
+        }
+
+        openSettingBtn.addEventListener('click', () => {
+            loadAllergies();
+            settingModal.classList.add('open');
+        });
+
+        closeSettingBtn.addEventListener('click', () => {
+            saveAllergies();
+            settingModal.classList.remove('open');
+        });
+
+        saveSettingBtn.addEventListener('click', () => {
+            saveAllergies();
+            settingModal.classList.remove('open');
+        });
+
+        settingModal.addEventListener('click', (e) => {
+            if (e.target === settingModal) {
+                saveAllergies();
+                settingModal.classList.remove('open');
+            }
+        });
+
+        loadAllergies();
+
+        const allergyKeywordMap = {
+            '卵': ['egg', '卵', 'たまご', '玉子'],
+            '乳製品': ['milk', 'dairy', '乳', '牛乳', 'チーズ', 'バター', '生クリーム'],
+            '小麦': ['flower', 'flour', 'wheat', '小麦', 'パン', '麺', 'パスタ', 'うどん'],
+            'えび': ['shrimp', 'prawn', 'えび', 'エビ', '海老'],
+            'かに': ['crab', 'かに', 'カニ', '蟹'],
+            'そば': ['soba', 'そば', '蕎麦'],
+            '落花生': ['peanut', '落花生', 'ピーナッツ'],
+            '大豆': ['soy', 'tofu', '大豆', '豆腐', '納豆', '味噌', '醤油', '豆乳']
+        };
+
+        function getMatchedAllergies(recipe) {
+            const userAllergies = JSON.parse(localStorage.getItem('userAllergies') || '[]');
+            if (userAllergies.length === 0) return [];
+
+            const tags = (recipe.tags || []).map(t => String(t).toLowerCase());
+            const ingredientsText = (recipe.ingredients || []).join(' ').toLowerCase();
+            const summaryText = String(recipe.summary || '').toLowerCase();
+
+            return userAllergies.filter(allergyName => {
+                const keywords = allergyKeywordMap[allergyName] || [allergyName];
+                return keywords.some(kw => {
+                    const lowerKw = kw.toLowerCase();
+                    return tags.includes(lowerKw) || ingredientsText.includes(lowerKw) || summaryText.includes(lowerKw);
+                });
+            });
+        }
+
+        function createAllergyBadgeRow(recipe) {
+            const matched = getMatchedAllergies(recipe);
+            if (matched.length === 0) return null;
+
+            const row = document.createElement('div');
+            row.className = 'allergy-warning-row';
+            matched.forEach(a => {
+                const badge = document.createElement('span');
+                badge.className = 'allergy-warning-badge';
+                badge.textContent = `⚠️ アレルギー：「${a}」注意！⚠️`;
+                row.appendChild(badge);
+            });
+            return row;
+        }
+
+        // ========================================
+        // レシピ検索ロジック
+        // ========================================
         let recipes = [];
         let selected = [];
         let found = [];
         let aiFound = [];
         let aiState = 'idle'; // 'idle' | 'loading' | 'done' | 'error'
-        let currentSearchId = 0; // 連続検索時の競合防止用ID
+        let currentSearchId = 0;
+        let currentModalView = 'results'; // 'results' | 'detail' | 'custom'
 
         const $ = id => document.getElementById(id);
 
@@ -813,16 +1127,19 @@
 
         function createPhoto(recipe, className) {
             const img = document.createElement('img');
-            img.src = recipe.image;
+            img.src = recipe.image || 'https://placehold.co/100x100?text=No+Image';
             img.alt = recipe.name;
             img.className = className;
             img.onerror = function () {
-                img.style.display = 'none';
+                img.onerror = null;
+                img.src = className === 'detail-img'
+                    ? 'https://placehold.co/600x350?text=No+Image'
+                    : 'https://placehold.co/100x100?text=No+Image';
             };
             return img;
         }
 
-        // 洗練された料理サムネイルアイコンを生成（ロボット絵文字の代わり）
+        // 洗練された料理サムネイルアイコンを生成（AI提案用）
         function createAiDishThumb() {
             const box = document.createElement('div');
             box.className = 'ai-dish-thumb';
@@ -837,8 +1154,21 @@
             return box;
         }
 
-        // ★ 検索結果（AI提案を上、登録レシピを下に表示）
+        // アキネーターモードと同じホバー「【一口メモ】」要素を生成
+        function createHoverPreview(summaryText) {
+            const preview = document.createElement('div');
+            preview.className = 'hover-preview';
+            const label = document.createElement('strong');
+            label.textContent = '【一口メモ】';
+            preview.appendChild(label);
+            preview.appendChild(document.createElement('br'));
+            preview.appendChild(document.createTextNode(summaryText || 'タップしてレシピを見る！'));
+            return preview;
+        }
+
+        // ★ 検索結果（アキネーターモード同様のタグ・一口メモ・アレルギー注意バッジ付き）
         function showResults() {
+            currentModalView = 'results';
             const totalCount = aiFound.length + found.length;
             $('modal-title').textContent = aiState === 'loading'
                 ? '検索結果（AIレシピ考案中...）'
@@ -868,18 +1198,34 @@
                 body.appendChild(createElement('h3', '✨ AIが提案したレシピ（' + aiFound.length + '件）', 'section-title'));
                 for (const aiRecipe of aiFound) {
                     const card = createElement('button', '', 'recipe-card');
+                    card.type = 'button';
+                    card.appendChild(createHoverPreview(aiRecipe.summary));
                     card.appendChild(createAiDishThumb());
 
                     const info = createElement('div', '', 'recipe-card-info');
                     const badge = createElement('span', 'AI提案', 'ai-badge');
-                    const title = createElement('div', aiRecipe.name, 'recipe-card-title');
-                    const summary = createElement('div', aiRecipe.summary, 'recipe-card-summary');
+                    const title = createElement('h4', aiRecipe.name, 'recipe-card-title');
+                    const summaryMobile = createElement('div', aiRecipe.summary || '', 'recipe-card-summary-mobile');
+
+                    const aiTagsList = Array.isArray(aiRecipe.tags) && aiRecipe.tags.length > 0
+                        ? aiRecipe.tags
+                        : (Array.isArray(aiRecipe.matched) ? aiRecipe.matched : []);
+                    const tagsEl = aiTagsList.length > 0
+                        ? createElement('div', aiTagsList.map(t => '#' + t).join(' '), 'recipe-card-tags')
+                        : null;
+
                     const matchedText = (aiRecipe.matched && aiRecipe.matched.length > 0)
                         ? '使用食材：' + aiRecipe.matched.join('・')
                         : '入力食材を活用';
-                    const tags = createElement('div', matchedText, 'recipe-card-tags');
+                    const matchInfo = createElement('div', matchedText, 'recipe-card-match-info');
 
-                    info.append(badge, title, summary, tags);
+                    info.append(badge, title, summaryMobile);
+                    if (tagsEl) info.appendChild(tagsEl);
+                    info.appendChild(matchInfo);
+
+                    const allergyRow = createAllergyBadgeRow(aiRecipe);
+                    if (allergyRow) info.appendChild(allergyRow);
+
                     card.appendChild(info);
                     card.onclick = () => showDetail(aiRecipe, true);
                     body.appendChild(card);
@@ -892,17 +1238,30 @@
                 for (const item of found) {
                     const recipe = item.recipe;
                     const card = createElement('button', '', 'recipe-card');
+                    card.type = 'button';
 
-                    if (recipe.image) {
-                        card.appendChild(createPhoto(recipe, 'recipe-card-img'));
-                    }
+                    card.appendChild(createHoverPreview(recipe.summary));
+                    card.appendChild(createPhoto(recipe, 'recipe-card-img'));
 
                     const info = createElement('div', '', 'recipe-card-info');
-                    info.append(
-                        createElement('div', recipe.name, 'recipe-card-title'),
-                        createElement('div', recipe.summary, 'recipe-card-summary'),
-                        createElement('div', item.matched.length + 'つ一致：' + item.matched.join('・'), 'recipe-card-tags')
+                    const title = createElement('h4', recipe.name, 'recipe-card-title');
+                    const summaryMobile = createElement('div', recipe.summary || '', 'recipe-card-summary-mobile');
+
+                    info.append(title, summaryMobile);
+
+                    if (Array.isArray(recipe.tags) && recipe.tags.length > 0) {
+                        info.appendChild(
+                            createElement('div', recipe.tags.map(t => '#' + t).join(' '), 'recipe-card-tags')
+                        );
+                    }
+
+                    info.appendChild(
+                        createElement('div', item.matched.length + 'つ一致：' + item.matched.join('・'), 'recipe-card-match-info')
                     );
+
+                    const allergyRow = createAllergyBadgeRow(recipe);
+                    if (allergyRow) info.appendChild(allergyRow);
+
                     card.appendChild(info);
                     card.onclick = () => showDetail(recipe, false);
                     body.appendChild(card);
@@ -923,7 +1282,7 @@
                     body: JSON.stringify({ ingredients: selected })
                 });
 
-                if (searchId !== currentSearchId) return; // 古い検索結果は無視
+                if (searchId !== currentSearchId) return;
 
                 if (!response.ok) {
                     throw new Error('通信エラー: ' + response.status);
@@ -935,8 +1294,7 @@
                 if (data.recipes && Array.isArray(data.recipes)) {
                     aiFound = data.recipes;
                     aiState = 'done';
-                    // 詳細画面を開いていなければ結果一覧を更新
-                    if (!document.querySelector('.back-btn')) {
+                    if (currentModalView === 'results') {
                         showResults();
                     }
                 } else {
@@ -946,20 +1304,22 @@
                 if (searchId !== currentSearchId) return;
                 console.error('AI検索エラー:', error);
                 aiState = 'error';
-                if (!document.querySelector('.back-btn')) {
+                if (currentModalView === 'results') {
                     showResults();
                 }
             }
         }
 
-        // ★ 料理の詳細画面（JSONデータ・AIデータ共通）
+        // ★ 料理の1段階目詳細画面（上部はそのまま維持し、材料以下をアキネーターモード同様のカード形式に変更）
         function showDetail(recipe, isAi) {
+            currentModalView = 'detail';
             $('modal-title').textContent = recipe.name;
 
             const body = $('modal-body');
             body.replaceChildren();
 
             const back = createElement('button', '← 検索結果に戻る', 'back-btn');
+            back.type = 'button';
             back.onclick = showResults;
             body.appendChild(back);
 
@@ -971,8 +1331,22 @@
                 body.appendChild(createElement('span', 'AI提案レシピ', 'ai-badge'));
             }
 
+            // タグとアレルギー注意バッジ・一言を表示
+            if (Array.isArray(recipe.tags) && recipe.tags.length > 0) {
+                const tagDiv = createElement('div', recipe.tags.map(t => '#' + t).join(' '), 'recipe-card-tags');
+                tagDiv.style.marginBottom = '6px';
+                body.appendChild(tagDiv);
+            }
+
+            const allergyRow = createAllergyBadgeRow(recipe);
+            if (allergyRow) {
+                allergyRow.style.marginBottom = '10px';
+                body.appendChild(allergyRow);
+            }
+
             body.appendChild(createElement('p', recipe.summary));
 
+            // 外部サイトボタン（クックパッド・クラシル・デリッシュキッチン）は変更なし
             const q = encodeURIComponent(recipe.name);
             const linkBox = createElement('div', '', 'external-search-box');
             linkBox.innerHTML = `
@@ -982,11 +1356,93 @@
             `;
             body.appendChild(linkBox);
 
+            // ▼ 材料以下の部分をアキネーターモードと同じ「登録済みレシピ」カード形式に変更 ▼
+            const hasCustomRecipe =
+                (Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0) ||
+                (Array.isArray(recipe.steps) && recipe.steps.length > 0) ||
+                Boolean(recipe.url);
+
+            if (hasCustomRecipe) {
+                body.appendChild(createElement('h3', isAi ? '✨ AI考案レシピ' : '📖 登録済みレシピ', 'section-title'));
+
+                const customCard = createElement('button', '', 'recipe-card');
+                customCard.type = 'button';
+
+                if (isAi) {
+                    customCard.appendChild(createAiDishThumb());
+                } else {
+                    customCard.appendChild(createPhoto(recipe, 'recipe-card-img'));
+                }
+
+                const info = createElement('div', '', 'recipe-card-info');
+                const badge = createElement('span', isAi ? 'AIマイレシピ' : 'マイレシピ', 'site-badge');
+                badge.style.backgroundColor = '#ffad20';
+                badge.style.color = '#422b08';
+
+                const cardTitle = createElement('h4', `${recipe.name}の材料・作り方を見る`, 'recipe-card-title');
+                const cardDesc = document.createElement('div');
+                cardDesc.style.fontSize = '0.8rem';
+                cardDesc.style.color = '#4b5563';
+                cardDesc.textContent = recipe.summary || 'タップして登録済みの詳しい作り方を開く';
+
+                info.append(badge, cardTitle, cardDesc);
+
+                const cardAllergyRow = createAllergyBadgeRow(recipe);
+                if (cardAllergyRow) info.appendChild(cardAllergyRow);
+
+                const arrow = createElement('div', '›', 'external-arrow');
+
+                customCard.append(info, arrow);
+                customCard.onclick = () => showCustomRecipe(recipe, isAi);
+                body.appendChild(customCard);
+            }
+
+            document.querySelector('.modal-content').scrollTop = 0;
+        }
+
+        // ★ カードをタップしたときに開く「材料・作り方」詳細ビュー
+        function showCustomRecipe(recipe, isAi) {
+            currentModalView = 'custom';
+            $('modal-title').textContent = recipe.name;
+
+            const body = $('modal-body');
+            body.replaceChildren();
+
+            const back = createElement('button', '← 料理ページに戻る', 'back-btn');
+            back.type = 'button';
+            back.onclick = () => showDetail(recipe, isAi);
+            body.appendChild(back);
+
+            if (!isAi && recipe.image) {
+                body.appendChild(createPhoto(recipe, 'detail-img'));
+            }
+
+            if (isAi) {
+                body.appendChild(createElement('span', 'AI提案レシピ', 'ai-badge'));
+            }
+
+            const allergyRow = createAllergyBadgeRow(recipe);
+            if (allergyRow) {
+                allergyRow.style.marginBottom = '10px';
+                body.appendChild(allergyRow);
+            }
+
+            body.appendChild(createElement('p', recipe.summary));
+
             body.appendChild(createElement('h3', '材料', 'section-title'));
             const ingredientsList = document.createElement('ul');
             if (recipe.ingredients && recipe.ingredients.length > 0) {
                 for (const ingredient of recipe.ingredients) {
-                    if (String(ingredient).trim()) {
+                    const str = String(ingredient);
+                    if (str.trim() === '') {
+                        ingredientsList.appendChild(document.createElement('br'));
+                    } else if (/^\[.*\]$/.test(str.trim())) {
+                        const groupLabel = document.createElement('div');
+                        groupLabel.style.fontWeight = 'bold';
+                        groupLabel.style.marginTop = '8px';
+                        groupLabel.textContent = str;
+                        ingredientsList.appendChild(groupLabel);
+                    } else {
                         ingredientsList.appendChild(createElement('li', ingredient));
                     }
                 }
@@ -1019,6 +1475,15 @@
                 body.appendChild(stepsList);
             } else {
                 body.appendChild(createElement('p', '作り方データがありません。上のレシピサイトボタンから確認できます。'));
+            }
+
+            if (recipe.url) {
+                const refBox = document.createElement('div');
+                refBox.style.marginTop = '20px';
+                refBox.style.paddingTop = '12px';
+                refBox.style.borderTop = '1px dashed #d1d5db';
+                refBox.innerHTML = `🔗 <a href="${recipe.url}" target="_blank" rel="noopener noreferrer" style="color: #2563eb; font-weight: bold; text-decoration: underline;">参考レシピを見る</a>`;
+                body.appendChild(refBox);
             }
 
             document.querySelector('.modal-content').scrollTop = 0;
