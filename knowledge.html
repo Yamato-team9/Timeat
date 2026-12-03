@@ -109,28 +109,49 @@ h1{
     color:#2c2520;
 }
 
-/* ▼ ジャンルタブバー ▼ */
+/* ▼ ジャンルタブバー（横スクロール対応） ▼ */
 .tab-bar-wrapper{
     background:#ffffff;
     border-bottom:2px solid #efeae2;
     position:sticky;
     top:74px;
     z-index:90;
+    width:100%;
+}
+
+.tab-bar-container{
+    max-width:800px;
+    margin:0 auto;
+    position:relative;
+}
+
+/* 右端に横スクロールできることを示すグラデーション */
+.tab-bar-container::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:0;
+    width:28px;
+    height:100%;
+    background:linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.95));
+    pointer-events:none;
 }
 
 .tab-bar{
-    max-width:800px;
-    margin:0 auto;
-    padding:10px 15px;
+    width:100%;
+    padding:10px 32px 10px 15px;
     display:flex;
+    flex-wrap:nowrap;
     gap:8px;
     overflow-x:auto;
+    overflow-y:hidden;
     -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
+    scroll-behavior:smooth;
+    scrollbar-width:none; /* Firefox用スクロールバー非表示 */
 }
 
 .tab-bar::-webkit-scrollbar{
-    display:none;
+    display:none; /* Chrome / Safari用スクロールバー非表示 */
 }
 
 .tab-btn{
@@ -248,21 +269,24 @@ h1{
 
 <!-- ▼ ジャンル切り替えタブ ▼ -->
 <nav class="tab-bar-wrapper" aria-label="豆知識ジャンル">
-    <div class="tab-bar" id="tab-bar">
-        <button type="button" class="tab-btn active" data-filter="all">
-            すべて <span class="tab-count" id="count-all">0</span>
-        </button>
-        <button type="button" class="tab-btn" data-filter="prep">
-            🔪 調理・下ごしらえ <span class="tab-count" id="count-prep">0</span>
-        </button>
-        <button type="button" class="tab-btn" data-filter="storage">
-            🥬 保存のコツ <span class="tab-count" id="count-storage">0</span>
-        </button>
-        <button type="button" class="tab-btn" data-filter="select">
-            🔍 食材の見分け方 <span class="tab-count" id="count-select">0</span>
-        </button>
-        <button type="button" class="tab-btn" data-filter="neta">
-            オモシロ <span class="tab-count" id="count-neta">0</span>
+    <div class="tab-bar-container">
+        <div class="tab-bar" id="tab-bar">
+            <button type="button" class="tab-btn active" data-filter="all">
+                すべて <span class="tab-count" id="count-all">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="prep">
+                🔪 調理・下ごしらえ <span class="tab-count" id="count-prep">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="storage">
+                🥬 保存のコツ <span class="tab-count" id="count-storage">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="select">
+                🔍 食材の見分け方 <span class="tab-count" id="count-select">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="neta">
+                💡 オモシロ <span class="tab-count" id="count-neta">0</span>
+            </button>
+        </div>
     </div>
 </nav>
 
@@ -276,6 +300,17 @@ h1{
             玉ねぎは根元を残したまま切ると、
             バラバラになりにくく、
             きれいなみじん切りができます。
+        </p>
+    </div>
+
+    <div class="tip-card" data-category="neta">
+        <span class="tip-category-badge">💡 オモシロ</span>
+        <h2>🥒 きゅうりの塩もみ</h2>
+        <p>
+            きゅうりの塩もみがうまくいくと、
+            きゅうりの水分が抜けて細胞がしぼみ、
+            表面同士がこすれ合うことで
+            ｢ｷｭｯｷｭｯ｣という音が鳴る
         </p>
     </div>
 
@@ -653,16 +688,6 @@ h1{
             葉が肉厚で濃い緑色をしており、根元の赤みが鮮やかなものほど甘みが強い。葉先までピンとハリがあり、茎が太すぎないものが柔らかく美味しい。
         </p>
     </div>
-    <div class="tip-card" data-category="neta">
-        <span class="tip-category-badge">オモシロ</span>
-        <h2>🥒  きゅうりの塩もみ</h2>
-        <p>
-            きゅうりの塩もみがうまくいくと、
-            きゅうりの水分が抜けて細胞がしぼみ、
-            表面同士がこすれ合うことで
-            ｢ｷｭｯｷｭｯ｣という音が鳴る
-        </p>
-    </div>
 
 </div>
 
@@ -682,12 +707,21 @@ h1{
         }
     });
 
-    // ▼ ジャンル別タブ切り替え＆件数カウント ▼
+    // ▼ ジャンル別タブ切り替え＆件数カウント＆横スクロール補助 ▼
+    const tabBar = document.getElementById('tab-bar');
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tipCards = document.querySelectorAll('.tip-card');
 
+    // PCでのマウスホイール縦回転を横スクロールに変換
+    tabBar.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            tabBar.scrollLeft += e.deltaY;
+        }
+    }, { passive: false });
+
     function updateTabCounts() {
-        const counts = { all: tipCards.length, prep: 0, storage: 0, select: 0 };
+        const counts = { all: tipCards.length, prep: 0, storage: 0, select: 0, neta: 0 };
         tipCards.forEach(card => {
             const cat = card.dataset.category;
             if (counts[cat] !== undefined) counts[cat]++;
@@ -696,6 +730,7 @@ h1{
         document.getElementById('count-prep').textContent = counts.prep;
         document.getElementById('count-storage').textContent = counts.storage;
         document.getElementById('count-select').textContent = counts.select;
+        document.getElementById('count-neta').textContent = counts.neta;
     }
 
     tabButtons.forEach(btn => {
@@ -704,6 +739,13 @@ h1{
 
             tabButtons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+
+            // クリックしたタブが見やすい位置（中央付近）に来るように横スクロール
+            btn.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+                inline: 'center'
+            });
 
             tipCards.forEach(card => {
                 if (filter === 'all' || card.dataset.category === filter) {
