@@ -2,7 +2,7 @@
 {
         "id": 1,
         "name": "野菜炒め",
-        "tags": ["yasai", "itameru", "amame", "soysauce", "siokarai", "japanese", "rice"],
+        "tags": ["yasai", "itameru", "amame", "soysauce", "siokarai", "japanese", "rice","野菜","キャベツ","もやし","ピーマン","豚こま肉"],
         "image": "photo/野菜炒め.jpeg",
         "summary": "野菜たっぷり！からだにいいよね！",
         "ingredients": [
@@ -20,7 +20,7 @@
     {
         "id": 2,
         "name": "焼き鮭",
-        "tags": ["fish", "yaku", "siokarai", "solt", "japanese", "rice"],
+        "tags": ["fish", "yaku", "siokarai", "solt", "japanese", "rice","鮭"],
         "image": "photo/焼き鮭.jpg",
         "summary": "塩味が最高！ご飯が進むぜ！皮ぱりぱり！！",
         "ingredients": ["鮭 2つ", "塩 ひとつまみ", "大根おろし 100g"],
@@ -35,7 +35,7 @@
     {
         "id": 3,
         "name": "チャーハン",
-        "tags": ["egg", "rice", "itameru", "siokarai", "japanese", "chinese"],
+        "tags": ["egg", "rice", "itameru", "siokarai", "japanese", "chinese","米"],
         "image": "photo/チャーハン.jpg",
         "summary": "パラパラご飯こそ至高！！！うめえええ",
         "ingredients": [
@@ -57,7 +57,7 @@
     {
         "id": 4,
         "name": "煮込みハンバーグ",
-        "tags": ["meat", "niru", "amame", "japanese", "western", "rice", "flower"],
+        "tags": ["meat", "niru", "amame", "japanese", "western", "rice", "flower","合いびき肉","玉ねぎ"],
         "image": "photo/煮込みハンバーグ.jpeg",
         "summary": "ふっくら肉汁たっぷり！デミグラスソースで深みのある味わい。",
         "ingredients": [
@@ -74,7 +74,7 @@
     {
         "id": 5,
         "name": "唐揚げ",
-        "tags": ["meat", "ageru", "siokarai", "japanese", "rice"],
+        "tags": ["meat", "ageru", "siokarai", "japanese", "rice","鶏もも肉”],
         "image": "photo/唐揚げ.jpg",
         "ingredients": [
             "鶏もも肉 300g",
@@ -103,7 +103,7 @@
     {
         "id": 7,
         "name": "ヤンニョムチキン",
-        "tags": ["meat", "itameru", "ageru", "amame", "karai", "korean", "ヤンニョムチキン"],
+        "tags": ["meat", "itameru", "ageru", "amame", "karai", "korean", "鶏もも肉","コチュジャン","ケチャップ","片栗粉","醤油","みりん","砂糖","ニンニクチューブ"],
         "image": "photo/ヤンニョムチキン.jpg",
         "summary": "甘辛くてうまい！！",
         "ingredients": [
@@ -122,7 +122,7 @@
     {
         "id": 8,
         "name": "トッポギ",
-        "tags": ["rice", "niru", "amame", "karai", "korean", "トッポギ"],
+        "tags": ["rice", "niru", "amame", "karai", "korean", "トッポギ","コチュジャン","砂糖","醤油","ニンニクチューブ","ごま油"],
         "image": "photo/トッポギ.jpg",
         "summary": "うるち米で作られた棒状の餅（トック）を、甘辛いタレで炒め煮にした韓国の代表的な料理!",
         "ingredients": [
@@ -141,7 +141,7 @@
     {
         "id": 9,
         "name": "餃子",
-        "tags": ["meat", "yaku", "siokarai", "japanese", "chinese", "rice"],
+        "tags": ["meat", "yaku", "siokarai", "japanese", "chinese", "rice","豚ひき肉","塩コショウ","キャベツ","ニラ","すりおろし生姜","餃子の皮"],
         "image": "photo/餃子.jpg",
         "summary": "肉汁たっぷり！ビールがすすむ",
         "ingredients": [
