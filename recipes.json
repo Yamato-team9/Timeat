@@ -164,14 +164,14 @@
     {
         "id": 10,
         "name": "スターゲイザーパイ",
-        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie"],
+        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie","パイ生地","魚","野菜","玉ねぎ","イワシ"],
         "image": "photo/スターゲイザーパイ.jpg",
         "summary": "イギリス南西部コーンウォール州のマウゼル（Mousehole）という漁村で生まれた伝統的なパイ料理"
     },
     {
         "id": 11,
         "name": "ニシンのパイ",
-        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie", "pumpkin"],
+        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie", "pumpkin","かぼちゃ","ニシン","パイ生地"],
         "image": "photo/ニシンのパイ.png",
         "summary": "スタジオジブリ映画『魔女の宅急便』に登場する料理。スターゲイザーパイがモデルとか．．．？"
     },
