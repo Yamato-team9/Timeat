@@ -74,7 +74,7 @@
     {
         "id": 5,
         "name": "唐揚げ",
-        "tags": ["meat", "ageru", "siokarai", "japanese", "rice","鶏もも肉”],
+        "tags": ["meat", "ageru", "siokarai", "japanese", "rice","鶏もも肉"],
         "image": "photo/唐揚げ.jpg",
         "ingredients": [
             "鶏もも肉 300g",
