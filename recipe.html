@@ -222,6 +222,46 @@
             cursor: wait;
         }
 
+        /* AI呼び出しトリガーボタン（節約のため手動押下時のみ実行） */
+        .ai-trigger-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .ai-trigger-desc {
+            font-size: 0.82rem;
+            color: #78350f;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .ai-trigger-btn {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #ffffff;
+            background: linear-gradient(135deg, #d97706, #b45309);
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(180, 83, 9, 0.25);
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .ai-trigger-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
         /* AI読み込み中・再試行ボックス */
         .ai-loading-box {
             display: flex;
@@ -255,7 +295,7 @@
         .ai-retry-btn {
             width: 100%;
             padding: 12px 16px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: bold;
             color: #78350f;
             background-color: #fef3c7;
@@ -263,6 +303,7 @@
             border-radius: 10px;
             cursor: pointer;
             margin-bottom: 16px;
+            line-height: 1.5;
         }
 
         .ai-retry-btn:hover {
@@ -363,6 +404,16 @@
             background-color: white;
         }
 
+        /* 買い足し提案カードの強調枠 */
+        .recipe-card.plus-one-card {
+            background-color: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+        }
+        .recipe-card.plus-one-card:hover {
+            background-color: #ffffff;
+            border-color: #38bdf8;
+        }
+
         .recipe-card-img {
             width: 75px;
             height: 75px;
@@ -415,6 +466,17 @@
             margin-bottom: 4px;
         }
 
+        .plus-one-badge {
+            display: inline-block;
+            background-color: #0284c7;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
         .site-badge {
             display: inline-block;
             font-size: 0.72rem;
@@ -450,18 +512,75 @@
             margin-bottom: 4px;
         }
 
+        /* ▼ タグ色分け表示（手持ちOK / 要買い出し） ▼ */
         .recipe-card-tags {
-            font-size: 0.8rem;
-            color: #a65c00;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 6px;
+            font-size: 0.76rem;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .tag-matched {
+            color: #15803d;
+            background-color: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 1px 6px;
+            border-radius: 6px;
             font-weight: bold;
-            margin-top: 2px;
+        }
+
+        .tag-missing {
+            color: #0369a1;
+            background-color: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: bold;
         }
 
         .recipe-card-match-info {
             font-size: 0.8rem;
             font-weight: bold;
             color: #d97706;
-            margin-top: 3px;
+            margin-top: 5px;
+        }
+
+        /* ▼ 「要 買い出し」表示バッジ ▼ */
+        .shopping-needed-row {
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 5px;
+            font-size: 0.78rem;
+            color: #0369a1;
+            font-weight: bold;
+        }
+
+        .shopping-label {
+            display: inline-block;
+            background-color: #0284c7;
+            color: #ffffff;
+            font-size: 0.7rem;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-right: 4px;
+            flex-shrink: 0;
+        }
+
+        .shopping-all-ok {
+            margin-top: 5px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .section-subdesc {
+            font-size: 0.82rem;
+            color: #4b5563;
+            margin: -6px 0 12px;
         }
 
         /* ホバープレビュー（PC幅のみ表示・アキネーターモード共通） */
@@ -588,6 +707,71 @@
             background: #e89a15;
         }
 
+        /* ▼ アレルギー食材入力時の警告ポップアップ ▼ */
+        .allergy-alert-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            border: 2px solid #ef4444;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        .allergy-alert-header {
+            padding: 14px 20px;
+            background: #fef2f2;
+            border-bottom: 1px solid #fecaca;
+            color: #b91c1c;
+            font-weight: bold;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .allergy-alert-body {
+            padding: 20px;
+            font-size: 0.92rem;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        .allergy-alert-highlight {
+            color: #dc2626;
+            font-weight: bold;
+        }
+        .allergy-alert-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .alert-cancel-btn {
+            flex: 1;
+            padding: 11px;
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .alert-cancel-btn:hover {
+            background: #dc2626;
+        }
+        .alert-force-btn {
+            flex: 1;
+            padding: 11px;
+            background: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .alert-force-btn:hover {
+            background: #e5e7eb;
+        }
+
         .detail-img {
             width: 100%;
             max-height: 350px;
@@ -606,6 +790,11 @@
 
         .section-title:first-child {
             margin-top: 4px;
+        }
+
+        .section-title.shopping-section-title {
+            border-bottom-color: #0284c7;
+            color: #0369a1;
         }
 
         .back-btn {
@@ -664,7 +853,7 @@
             <div class="nav-popup">
                 <div class="nav-popup-box">
                     <a href="index.html" class="nav-popup-item">ホーム画面に戻る</a>
-                    <a href="test5.html" class="nav-popup-item">今日の気分から</a>
+                    <a href="test5.html" class="nav-popup-item">アキネーターモードへ</a>
                     <a href="knowledge.html" class="nav-popup-item">豆知識モードへ</a>
                 </div>
             </div>
@@ -748,9 +937,25 @@
         </div>
     </div>
 
+    <!-- ▼ アレルギー食材入力時の警告ポップアップ ▼ -->
+    <div id="allergy-alert-modal" class="modal-overlay" role="alertdialog" aria-modal="true">
+        <div class="allergy-alert-card">
+            <div class="allergy-alert-header">
+                ⚠️ アレルギー食材の警告
+            </div>
+            <div class="allergy-alert-body">
+                <p id="allergy-alert-message" style="margin: 0;"></p>
+                <div class="allergy-alert-actions">
+                    <button type="button" id="allergy-alert-cancel" class="alert-cancel-btn">追加しない</button>
+                    <button type="button" id="allergy-alert-force" class="alert-force-btn">それでも追加する</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ========================================
-        // Cloudflare Workers のURL（APIキーはサーバー側で安全に保護）
+        // Cloudflare Workers のURL
         // ========================================
         const WORKER_URL = "https://recipes-ai.kd1407539.workers.dev/";
 
@@ -803,7 +1008,6 @@
             localStorage.setItem('userAllergies', JSON.stringify(selectedAllergies));
             updateAllergyBanner(selectedAllergies);
 
-            // 結果モーダルが開いていて一覧表示中であれば即時再描画
             if ($('modal').classList.contains('open') && currentModalView === 'results') {
                 showResults();
             }
@@ -877,22 +1081,45 @@
         }
 
         // ========================================
-        // レシピ検索ロジック
+        // レシピ検索＆買い物提案ロジック
         // ========================================
         let recipes = [];
         let selected = [];
         let found = [];
+        let plusOneFound = [];
         let aiFound = [];
-        let aiState = 'idle'; // 'idle' | 'loading' | 'done' | 'error'
+        let aiState = 'idle'; // 'idle' | 'loading' | 'done' | 'error' | 'quota_exceeded'
         let currentSearchId = 0;
         let currentModalView = 'results'; // 'results' | 'detail' | 'custom'
+        let pendingAllergyFoods = [];
 
         const $ = id => document.getElementById(id);
 
+        // 調理法・味付け・ジャンル・アレルギー用などの非食材タグ
+        const nonIngredientTags = new Set([
+            'meat', 'fish', 'egg', 'yasai', 'rice', 'flower', 'noodles',
+            'yaku', 'niru', 'ageru', 'itameru', 'yuderu', 'taku',
+            'amame', 'siokarai', 'suppai', 'karai', 'soysauce', 'solt',
+            'japanese', 'western', 'chinese', 'korean', 'other',
+            'pie', 'pumpkin', 'potato', 'tomato', '卵', '乳', '小麦', 'えび', '大豆'
+        ]);
+
+        // 基本調味料など（「あと1品買い足し」判定でメイン食材から除外する常備品）
+        const basicSeasonings = new Set([
+            '塩', '砂糖', '醤油', '味噌', '酢', 'みりん', '酒', 'こしょう',
+            '黒コショウ', '塩コショウ', 'ごま油', 'サラダ油', '油', '水',
+            '片栗粉', '薄力粉', '小麦粉', 'ケチャップ', 'マヨネーズ',
+            'オリーブオイル', 'バター', 'にんにく', '生姜', '白ごま', 'いりごま',
+            '鶏がらスープの素', 'コンソメ', 'だしの素', 'だし汁', 'めんつゆ',
+            'ウスターソース', '中濃ソース', 'オイスターソース', '豆板醤', '甜麺醤',
+            'コチュジャン', 'ナンプラー', 'ポン酢', 'ラー油', 'わさび', 'からし',
+            '赤唐辛子', '唐辛子', '鷹の爪', '糸唐辛子', '白ワイン', '赤ワイン'
+        ]);
+
         const foodDictionary = [
-            ['豚肉', 'ぶたにく', 'pork', 'meat', '豚こま肉', '豚こま', 'ぶたこまにく', 'ぶたこま', '豚バラ肉', '豚バラ', 'ぶたばらにく', '薄切り豚肉', 'うすぎりぶたにく', '豚ひき肉', '豚挽肉', '豚挽き肉', 'ぶたひきにく', '豚ロース肉', '豚ロース', '豚ヒレ肉'],
-            ['鶏肉', 'とりにく', 'けいにく', '鳥肉', 'chicken', '鶏もも肉', '鶏モモ肉', 'とりももにく', '鶏むね肉', '鶏胸肉', 'とりむねにく', '鶏ひき肉', '鶏挽肉', 'とりひきにく', 'ささみ', 'ササミ', '手羽先', '手羽元'],
-            ['牛肉', 'ぎゅうにく', 'beef', '牛こま肉', '牛こま', '牛バラ肉', '牛バラ', '牛もも肉', '牛ロース肉', '牛ヒレ肉', '牛ひき肉', '牛挽肉', '牛挽き肉', 'ぎゅうひきにく', '薄切り牛肉', '牛薄切り肉', '牛ももブロック肉', '牛バラ薄切り肉'],
+            ['豚肉', 'ぶたにく', 'pork', 'meat', '豚こま肉', '豚こま', 'ぶたこまにく', 'ぶたこま', '豚バラ肉', '豚バラ', 'ぶたばらにく', '薄切り豚肉', 'うすぎりぶたにく', '豚ひき肉', '豚挽肉', '豚挽き肉', 'ぶたひきにく', '豚ロース肉', '豚ロース', '豚ヒレ肉', '豚バラブロック肉', '豚こま切れ肉', '豚ロース薄切り肉'],
+            ['鶏肉', 'とりにく', 'けいにく', '鳥肉', 'chicken', '鶏もも肉', '鶏モモ肉', 'とりももにく', '鶏むね肉', '鶏胸肉', 'とりむねにく', '鶏ひき肉', '鶏挽肉', 'とりひきにく', 'ささみ', 'ササミ', '手羽先', '手羽元', '鶏手羽元'],
+            ['牛肉', 'ぎゅうにく', 'beef', '牛こま肉', '牛こま', '牛こま切れ肉', '牛切り落とし肉', '牛バラ肉', '牛バラ', '牛もも肉', '牛ロース肉', '牛ヒレ肉', '牛ひき肉', '牛挽肉', '牛挽き肉', 'ぎゅうひきにく', '薄切り牛肉', '牛薄切り肉', '牛ももブロック肉', '牛バラ薄切り肉'],
             ['合挽き肉', '合い挽き肉', '合いびき肉', '合挽肉', 'あいびきにく', '牛豚合挽き肉'],
             ['ひき肉', '挽肉', '挽き肉', 'ひきにく'],
             ['ハム', 'ham'],
@@ -998,33 +1225,202 @@
             return normalizedText;
         }
 
+        const basicSeasoningCanonicals = new Set(
+            Array.from(basicSeasonings).map(s => canonical(s))
+        );
+
         function ingredientName(raw) {
             const text = String(raw).trim();
             if (!text || text.startsWith('[')) return '';
             return text.split(/\s+/)[0];
         }
 
-        function matches(recipe, term) {
-            const searchWord = canonical(term);
-            if (!searchWord) return false;
+        function isFoodSelected(foodName, selectedList) {
+            const targetCanonical = canonical(foodName);
+            if (!targetCanonical) return false;
 
-            const searchWords = [searchWord];
-            for (const category in foodCategories) {
-                if (canonical(category) === searchWord) {
-                    for (const food of foodCategories[category]) {
-                        searchWords.push(canonical(food));
+            return selectedList.some(term => {
+                const searchWord = canonical(term);
+                if (searchWord === targetCanonical) return true;
+
+                for (const category in foodCategories) {
+                    if (canonical(category) === searchWord) {
+                        if (foodCategories[category].some(f => canonical(f) === targetCanonical)) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            });
+        }
+
+        function matches(recipe, term) {
+            const ingredients = (recipe.ingredients || []).map(raw => ingredientName(raw)).filter(Boolean);
+            const tags = recipe.tags || [];
+            const targets = [...ingredients, ...tags];
+            return targets.some(name => isFoodSelected(name, [term]));
+        }
+
+        function getMatchedAllergiesForFood(food) {
+            const userAllergies = JSON.parse(localStorage.getItem('userAllergies') || '[]');
+            if (userAllergies.length === 0) return [];
+
+            const targetNorm = normalize(food);
+            const targetCanonical = canonical(food);
+
+            return userAllergies.filter(allergyName => {
+                const keywords = allergyKeywordMap[allergyName] || [allergyName];
+                return keywords.some(kw => {
+                    const kwNorm = normalize(kw);
+                    return targetNorm === kwNorm ||
+                        targetNorm.includes(kwNorm) ||
+                        targetCanonical === canonical(kw);
+                });
+            });
+        }
+
+        function showAllergyAlert(dangerList) {
+            pendingAllergyFoods = dangerList.map(d => d.food);
+
+            const details = dangerList
+                .map(d => `「${d.food}」（アレルギー：${d.allergies.join('・')}）`)
+                .join('、');
+
+            $('allergy-alert-message').innerHTML =
+                `<span class="allergy-alert-highlight">${details}</span> はアレルギー設定に含まれています！<br>誤食の危険があるためご注意ください。このまま検索条件に追加しますか？`;
+
+            $('allergy-alert-modal').classList.add('open');
+        }
+
+        $('allergy-alert-cancel').onclick = function () {
+            pendingAllergyFoods = [];
+            $('allergy-alert-modal').classList.remove('open');
+        };
+
+        $('allergy-alert-force').onclick = function () {
+            for (const food of pendingAllergyFoods) {
+                const exists = selected.some(item => canonical(item) === canonical(food));
+                if (!exists) {
+                    selected.push(food);
+                }
+            }
+            pendingAllergyFoods = [];
+            renderChips();
+            $('allergy-alert-modal').classList.remove('open');
+        };
+
+        $('allergy-alert-modal').onclick = function (e) {
+            if (e.target === $('allergy-alert-modal')) {
+                pendingAllergyFoods = [];
+                $('allergy-alert-modal').classList.remove('open');
+            }
+        };
+
+        function getShoppingInfo(recipe, selectedList) {
+            let rawFoods = [];
+
+            if (Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0) {
+                rawFoods = recipe.ingredients.map(raw => ingredientName(raw)).filter(Boolean);
+            } else if (Array.isArray(recipe.tags) && recipe.tags.length > 0) {
+                rawFoods = recipe.tags.filter(t => {
+                    const lower = String(t).toLowerCase();
+                    if (nonIngredientTags.has(lower) || nonIngredientTags.has(t)) return false;
+                    if (/^[a-z0-9_-]+$/i.test(t)) return false;
+                    return true;
+                });
+            }
+
+            const missingAll = [];
+            const missingMain = [];
+            const seen = new Set();
+
+            for (const food of rawFoods) {
+                const c = canonical(food);
+                if (!c || seen.has(c)) continue;
+                seen.add(c);
+
+                if (!isFoodSelected(food, selectedList)) {
+                    missingAll.push(food);
+                    if (!basicSeasoningCanonicals.has(c)) {
+                        missingMain.push(food);
                     }
                 }
             }
 
-            const ingredients = (recipe.ingredients || []).map(raw => ingredientName(raw)).filter(Boolean);
-            const tags = recipe.tags || [];
-            const targets = [...ingredients, ...tags];
+            return { missingAll, missingMain };
+        }
 
-            return targets.some(function (name) {
-                const foodName = canonical(name);
-                return searchWords.includes(foodName);
+        function createColoredTagsElement(recipe, selectedList) {
+            const tagsList = Array.isArray(recipe.tags) ? [...recipe.tags] : [];
+
+            if (tagsList.length === 0 && Array.isArray(recipe.matched)) {
+                tagsList.push(...recipe.matched);
+            }
+
+            if (Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0) {
+                const existingCanonicals = new Set(tagsList.map(t => canonical(t)));
+                for (const raw of recipe.ingredients) {
+                    const name = ingredientName(raw);
+                    if (!name) continue;
+                    const c = canonical(name);
+                    if (!existingCanonicals.has(c)) {
+                        tagsList.push(name);
+                        existingCanonicals.add(c);
+                    }
+                }
+            }
+
+            if (tagsList.length === 0) return null;
+
+            const container = document.createElement('div');
+            container.className = 'recipe-card-tags';
+            const shownCanonicals = new Set();
+
+            tagsList.forEach(t => {
+                const text = String(t).trim();
+                if (!text || /^[a-z0-9_-]+$/i.test(text)) return;
+
+                const c = canonical(text);
+                if (shownCanonicals.has(c)) return;
+                shownCanonicals.add(c);
+
+                const lower = text.toLowerCase();
+                const isMatched = isFoodSelected(text, selectedList);
+
+                if (!isMatched && (nonIngredientTags.has(lower) || nonIngredientTags.has(text))) {
+                    return;
+                }
+
+                const span = document.createElement('span');
+                span.textContent = '#' + text;
+                span.className = isMatched ? 'tag-matched' : 'tag-missing';
+                container.appendChild(span);
             });
+
+            if (container.children.length === 0) return null;
+            return container;
+        }
+
+        function createShoppingNeededElement(shoppingInfo) {
+            const list = shoppingInfo.missingMain.length > 0
+                ? shoppingInfo.missingMain
+                : shoppingInfo.missingAll;
+
+            if (list.length === 0) {
+                return createElement('div', '✅ 手持ちの食材で作れます！', 'shopping-all-ok');
+            }
+
+            const row = document.createElement('div');
+            row.className = 'shopping-needed-row';
+
+            const label = createElement('span', '要 買い出し', 'shopping-label');
+            const maxShow = 4;
+            const shown = list.slice(0, maxShow).join('・');
+            const extra = list.length > maxShow ? ` ほか${list.length - maxShow}点` : '';
+
+            row.appendChild(label);
+            row.appendChild(document.createTextNode(shown + extra));
+            return row;
         }
 
         function renderChips() {
@@ -1047,6 +1443,7 @@
         function addIngredients() {
             const input = $('ingredient').value;
             const values = input.replaceAll('、', ',').replaceAll('，', ',').split(',');
+            const dangerList = [];
 
             for (const value of values) {
                 let food = value.trim();
@@ -1058,13 +1455,24 @@
                 else if (foodName === canonical('牛肉')) food = '牛肉';
 
                 const exists = selected.some(item => canonical(item) === canonical(food));
-                if (!exists) {
+                if (exists) continue;
+
+                const matchedAllergies = getMatchedAllergiesForFood(food);
+                if (matchedAllergies.length > 0) {
+                    dangerList.push({ food, allergies: matchedAllergies });
+                } else {
                     selected.push(food);
                 }
             }
 
             $('ingredient').value = '';
             renderChips();
+
+            if (dangerList.length > 0) {
+                showAllergyAlert(dangerList);
+                return true;
+            }
+            return false;
         }
 
         $('add-form').onsubmit = function (event) {
@@ -1075,6 +1483,7 @@
         $('reset-btn').onclick = function () {
             selected = [];
             aiFound = [];
+            plusOneFound = [];
             aiState = 'idle';
             $('ingredient').value = '';
             renderChips();
@@ -1083,8 +1492,9 @@
             }
         };
 
+        // ★ 検索ボタンでは自動AI実行をせず、登録レシピの検索結果を表示
         $('search-btn').onclick = function () {
-            addIngredients();
+            if (addIngredients()) return;
 
             if (selected.length === 0) {
                 $('status').textContent = '食材を1つ以上入力してください。';
@@ -1093,8 +1503,9 @@
 
             $('status').textContent = '';
             found = [];
+            plusOneFound = [];
             aiFound = [];
-            aiState = 'loading';
+            aiState = 'idle'; // ボタン押下待ち状態にリセット
             currentSearchId++;
 
             for (const recipe of recipes) {
@@ -1105,17 +1516,25 @@
                     }
                 }
                 if (matched.length > 0) {
-                    found.push({ recipe: recipe, matched: matched });
+                    const shoppingInfo = getShoppingInfo(recipe, selected);
+                    const entry = { recipe, matched, shoppingInfo };
+                    found.push(entry);
+
+                    if (shoppingInfo.missingMain.length === 1) {
+                        plusOneFound.push(entry);
+                    }
                 }
             }
 
-            found.sort((a, b) => b.matched.length - a.matched.length);
+            found.sort((a, b) =>
+                b.matched.length - a.matched.length ||
+                a.shoppingInfo.missingMain.length - b.shoppingInfo.missingMain.length
+            );
+
+            plusOneFound.sort((a, b) => b.matched.length - a.matched.length);
 
             showResults();
             $('modal').classList.add('open');
-
-            // 検索ボタンを押した時点で自動的にAI検索も実行
-            fetchAiRecipes(currentSearchId);
         };
 
         function createElement(tag, text, className) {
@@ -1139,7 +1558,6 @@
             return img;
         }
 
-        // 洗練された料理サムネイルアイコンを生成（AI提案用）
         function createAiDishThumb() {
             const box = document.createElement('div');
             box.className = 'ai-dish-thumb';
@@ -1154,7 +1572,6 @@
             return box;
         }
 
-        // アキネーターモードと同じホバー「【一口メモ】」要素を生成
         function createHoverPreview(summaryText) {
             const preview = document.createElement('div');
             preview.className = 'hover-preview';
@@ -1166,7 +1583,7 @@
             return preview;
         }
 
-        // ★ 検索結果（アキネーターモード同様のタグ・一口メモ・アレルギー注意バッジ付き）
+        // ★ 検索結果（AI提案ボタン／AI提案結果 → あと1つ買い足し提案 → 登録レシピ一覧）
         function showResults() {
             currentModalView = 'results';
             const totalCount = aiFound.length + found.length;
@@ -1177,13 +1594,40 @@
             const body = $('modal-body');
             body.replaceChildren();
 
-            // 1. AIが生成したレシピ結果（上側に配置）
-            if (aiState === 'loading') {
+            // 1. AI提案エリア（最上部：ボタンを押した時だけ実行して回数を節約）
+            if (aiState === 'idle') {
+                const triggerBox = document.createElement('div');
+                triggerBox.className = 'ai-trigger-box';
+
+                const desc = createElement(
+                    'p',
+                    `選択中の食材（${selected.join('・')}）を使用する料理をAIが提案`,
+                    'ai-trigger-desc'
+                );
+
+                const aiBtn = createElement('button', '✨ AIにレシピを提案してもらう', 'ai-trigger-btn');
+                aiBtn.type = 'button';
+                aiBtn.onclick = function () {
+                    aiState = 'loading';
+                    showResults();
+                    fetchAiRecipes(currentSearchId);
+                };
+
+                triggerBox.append(desc, aiBtn);
+                body.appendChild(triggerBox);
+            } else if (aiState === 'loading') {
                 body.appendChild(createElement('h3', '✨ AIが提案したレシピ', 'section-title'));
                 const loadingBox = document.createElement('div');
                 loadingBox.className = 'ai-loading-box';
                 loadingBox.innerHTML = '<div class="spinner"></div><span>入力食材にぴったりの献立をAIが考案しています...</span>';
                 body.appendChild(loadingBox);
+            } else if (aiState === 'quota_exceeded') {
+                body.appendChild(createElement('h3', '✨ AIが提案したレシピ', 'section-title'));
+                const quotaBox = createElement('div', '', 'ai-retry-btn');
+                quotaBox.innerHTML = '⚠️ 本日のAI提案上限に達しました。時間をおいてから再度お試しください<br>（下の登録レシピはそのままご覧いただけます）';
+                quotaBox.style.cursor = 'default';
+                body.appendChild(quotaBox);
+
             } else if (aiState === 'error') {
                 body.appendChild(createElement('h3', '✨ AIが提案したレシピ', 'section-title'));
                 const retryBtn = createElement('button', '⚠️ AI提案の取得に失敗しました（タップして再試行）', 'ai-retry-btn');
@@ -1207,12 +1651,7 @@
                     const title = createElement('h4', aiRecipe.name, 'recipe-card-title');
                     const summaryMobile = createElement('div', aiRecipe.summary || '', 'recipe-card-summary-mobile');
 
-                    const aiTagsList = Array.isArray(aiRecipe.tags) && aiRecipe.tags.length > 0
-                        ? aiRecipe.tags
-                        : (Array.isArray(aiRecipe.matched) ? aiRecipe.matched : []);
-                    const tagsEl = aiTagsList.length > 0
-                        ? createElement('div', aiTagsList.map(t => '#' + t).join(' '), 'recipe-card-tags')
-                        : null;
+                    const tagsEl = createColoredTagsElement(aiRecipe, selected);
 
                     const matchedText = (aiRecipe.matched && aiRecipe.matched.length > 0)
                         ? '使用食材：' + aiRecipe.matched.join('・')
@@ -1223,6 +1662,9 @@
                     if (tagsEl) info.appendChild(tagsEl);
                     info.appendChild(matchInfo);
 
+                    const aiShopping = getShoppingInfo(aiRecipe, selected);
+                    info.appendChild(createShoppingNeededElement(aiShopping));
+
                     const allergyRow = createAllergyBadgeRow(aiRecipe);
                     if (allergyRow) info.appendChild(allergyRow);
 
@@ -1232,7 +1674,49 @@
                 }
             }
 
-            // 2. 登録済みJSONからの検索結果（下側に配置）
+            // 2. 「あと1つ買い足すと作れる料理」
+            if (plusOneFound.length > 0) {
+                body.appendChild(
+                    createElement('h3', '🛒 あと1つ買い足すと作れる料理（' + plusOneFound.length + '件）', 'section-title shopping-section-title')
+                );
+                body.appendChild(
+                    createElement('p', `選択中（${selected.join('・')}）に食材を1つ追加するだけで作れます！`, 'section-subdesc')
+                );
+
+                for (const item of plusOneFound.slice(0, 6)) {
+                    const recipe = item.recipe;
+                    const buyItem = item.shoppingInfo.missingMain[0];
+
+                    const card = createElement('button', '', 'recipe-card plus-one-card');
+                    card.type = 'button';
+
+                    card.appendChild(createHoverPreview(recipe.summary));
+                    card.appendChild(createPhoto(recipe, 'recipe-card-img'));
+
+                    const info = createElement('div', '', 'recipe-card-info');
+                    const plusBadge = createElement('span', `＋「${buyItem}」を買い足すと作れる！`, 'plus-one-badge');
+                    const title = createElement('h4', recipe.name, 'recipe-card-title');
+                    const summaryMobile = createElement('div', recipe.summary || '', 'recipe-card-summary-mobile');
+
+                    info.append(plusBadge, title, summaryMobile);
+
+                    const tagsEl = createColoredTagsElement(recipe, selected);
+                    if (tagsEl) info.appendChild(tagsEl);
+
+                    info.appendChild(
+                        createElement('div', item.matched.length + 'つ一致：' + item.matched.join('・'), 'recipe-card-match-info')
+                    );
+
+                    const allergyRow = createAllergyBadgeRow(recipe);
+                    if (allergyRow) info.appendChild(allergyRow);
+
+                    card.appendChild(info);
+                    card.onclick = () => showDetail(recipe, false);
+                    body.appendChild(card);
+                }
+            }
+
+            // 3. 登録済みJSONからの検索結果（下側）
             if (found.length > 0) {
                 body.appendChild(createElement('h3', '📖 登録レシピからの候補（' + found.length + '件）', 'section-title'));
                 for (const item of found) {
@@ -1249,15 +1733,14 @@
 
                     info.append(title, summaryMobile);
 
-                    if (Array.isArray(recipe.tags) && recipe.tags.length > 0) {
-                        info.appendChild(
-                            createElement('div', recipe.tags.map(t => '#' + t).join(' '), 'recipe-card-tags')
-                        );
-                    }
+                    const tagsEl = createColoredTagsElement(recipe, selected);
+                    if (tagsEl) info.appendChild(tagsEl);
 
                     info.appendChild(
                         createElement('div', item.matched.length + 'つ一致：' + item.matched.join('・'), 'recipe-card-match-info')
                     );
+
+                    info.appendChild(createShoppingNeededElement(item.shoppingInfo));
 
                     const allergyRow = createAllergyBadgeRow(recipe);
                     if (allergyRow) info.appendChild(allergyRow);
@@ -1267,13 +1750,13 @@
                     body.appendChild(card);
                 }
             } else if (aiState !== 'loading' && aiFound.length === 0) {
-                body.appendChild(createElement('p', '条件に一致するレシピが見つかりませんでした。別の食材でお試しください。'));
+                body.appendChild(createElement('p', '登録レシピには一致する料理がありませんでした。「AIにレシピを提案してもらう」ボタンをお試しください'));
             }
 
             document.querySelector('.modal-content').scrollTop = 0;
         }
 
-        // ★ Cloudflare Workers 経由で Gemini API を自動呼び出し
+        // ★ Cloudflare Workers 経由で Gemini API を呼び出し（ボタンを押した時のみ実行）
         async function fetchAiRecipes(searchId) {
             try {
                 const response = await fetch(WORKER_URL, {
@@ -1285,6 +1768,13 @@
                 if (searchId !== currentSearchId) return;
 
                 if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    const detailStr = String(errData.detail || '');
+                    if (detailStr.includes('429') || detailStr.includes('RESOURCE_EXHAUSTED')) {
+                        aiState = 'quota_exceeded';
+                        if (currentModalView === 'results') showResults();
+                        return;
+                    }
                     throw new Error('通信エラー: ' + response.status);
                 }
 
@@ -1310,7 +1800,7 @@
             }
         }
 
-        // ★ 料理の1段階目詳細画面（上部はそのまま維持し、材料以下をアキネーターモード同様のカード形式に変更）
+        // ★ 料理の1段階目詳細画面
         function showDetail(recipe, isAi) {
             currentModalView = 'detail';
             $('modal-title').textContent = recipe.name;
@@ -1331,12 +1821,16 @@
                 body.appendChild(createElement('span', 'AI提案レシピ', 'ai-badge'));
             }
 
-            // タグとアレルギー注意バッジ・一言を表示
-            if (Array.isArray(recipe.tags) && recipe.tags.length > 0) {
-                const tagDiv = createElement('div', recipe.tags.map(t => '#' + t).join(' '), 'recipe-card-tags');
-                tagDiv.style.marginBottom = '6px';
-                body.appendChild(tagDiv);
+            const tagsEl = createColoredTagsElement(recipe, selected);
+            if (tagsEl) {
+                tagsEl.style.marginBottom = '8px';
+                body.appendChild(tagsEl);
             }
+
+            const detailShopping = getShoppingInfo(recipe, selected);
+            const shoppingEl = createShoppingNeededElement(detailShopping);
+            shoppingEl.style.marginBottom = '8px';
+            body.appendChild(shoppingEl);
 
             const allergyRow = createAllergyBadgeRow(recipe);
             if (allergyRow) {
@@ -1346,7 +1840,6 @@
 
             body.appendChild(createElement('p', recipe.summary));
 
-            // 外部サイトボタン（クックパッド・クラシル・デリッシュキッチン）は変更なし
             const q = encodeURIComponent(recipe.name);
             const linkBox = createElement('div', '', 'external-search-box');
             linkBox.innerHTML = `
@@ -1356,7 +1849,6 @@
             `;
             body.appendChild(linkBox);
 
-            // ▼ 材料以下の部分をアキネーターモードと同じ「登録済みレシピ」カード形式に変更 ▼
             const hasCustomRecipe =
                 (Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0) ||
                 (Array.isArray(recipe.steps) && recipe.steps.length > 0) ||
