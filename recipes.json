@@ -2,7 +2,7 @@
 {
         "id": 1,
         "name": "野菜炒め",
-        "tags": ["yasai", "itameru", "amame", "soysauce", "siokarai", "japanese", "rice","野菜","キャベツ","もやし","ピーマン","豚こま肉"],
+        "tags": ["yasai", "itameru", "amame", "soysauce", "siokarai", "japanese", "rice"],
         "image": "photo/野菜炒め.jpeg",
         "summary": "野菜たっぷり！からだにいいよね！",
         "ingredients": [
@@ -20,7 +20,7 @@
     {
         "id": 2,
         "name": "焼き鮭",
-        "tags": ["fish", "yaku", "siokarai", "solt", "japanese", "rice","鮭"],
+        "tags": ["fish", "yaku", "siokarai", "solt", "japanese", "rice"],
         "image": "photo/焼き鮭.jpg",
         "summary": "塩味が最高！ご飯が進むぜ！皮ぱりぱり！！",
         "ingredients": ["鮭 2つ", "塩 ひとつまみ", "大根おろし 100g"],
@@ -35,7 +35,7 @@
     {
         "id": 3,
         "name": "チャーハン",
-        "tags": ["egg", "rice", "itameru", "siokarai", "japanese", "chinese","米"],
+        "tags": ["egg", "rice", "itameru", "siokarai", "japanese", "chinese"],
         "image": "photo/チャーハン.jpg",
         "summary": "パラパラご飯こそ至高！！！うめえええ",
         "ingredients": [
@@ -57,7 +57,7 @@
     {
         "id": 4,
         "name": "煮込みハンバーグ",
-        "tags": ["meat", "niru", "amame", "japanese", "western", "rice", "flower","合いびき肉","玉ねぎ"],
+        "tags": ["meat", "niru", "amame", "japanese", "western", "rice", "flower"],
         "image": "photo/煮込みハンバーグ.jpeg",
         "summary": "ふっくら肉汁たっぷり！デミグラスソースで深みのある味わい。",
         "ingredients": [
@@ -74,7 +74,7 @@
     {
         "id": 5,
         "name": "唐揚げ",
-        "tags": ["meat", "ageru", "siokarai", "japanese", "rice","鶏もも肉"],
+        "tags": ["meat", "ageru", "siokarai", "japanese", "rice"],
         "image": "photo/唐揚げ.jpg",
         "ingredients": [
             "鶏もも肉 300g",
@@ -103,7 +103,7 @@
     {
         "id": 7,
         "name": "ヤンニョムチキン",
-        "tags": ["meat", "itameru", "ageru", "amame", "karai", "korean", "鶏もも肉","コチュジャン","ケチャップ","片栗粉","醤油","みりん","砂糖","ニンニクチューブ"],
+        "tags": ["meat", "itameru", "ageru", "amame", "karai", "korean", "ヤンニョムチキン"],
         "image": "photo/ヤンニョムチキン.jpg",
         "summary": "甘辛くてうまい！！",
         "ingredients": [
@@ -122,7 +122,7 @@
     {
         "id": 8,
         "name": "トッポギ",
-        "tags": ["rice", "niru", "amame", "karai", "korean", "トッポギ","コチュジャン","砂糖","醤油","ニンニクチューブ","ごま油"],
+        "tags": ["rice", "niru", "amame", "karai", "korean", "トッポギ"],
         "image": "photo/トッポギ.jpg",
         "summary": "うるち米で作られた棒状の餅（トック）を、甘辛いタレで炒め煮にした韓国の代表的な料理!",
         "ingredients": [
@@ -141,7 +141,7 @@
     {
         "id": 9,
         "name": "餃子",
-        "tags": ["meat", "yaku", "siokarai", "japanese", "chinese", "rice","豚ひき肉","塩コショウ","キャベツ","ニラ","すりおろし生姜","餃子の皮"],
+        "tags": ["meat", "yaku", "siokarai", "japanese", "chinese", "rice"],
         "image": "photo/餃子.jpg",
         "summary": "肉汁たっぷり！ビールがすすむ",
         "ingredients": [
@@ -164,21 +164,21 @@
     {
         "id": 10,
         "name": "スターゲイザーパイ",
-        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie","パイ生地","魚","野菜","玉ねぎ","イワシ"],
+        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie"],
         "image": "photo/スターゲイザーパイ.jpg",
         "summary": "イギリス南西部コーンウォール州のマウゼル（Mousehole）という漁村で生まれた伝統的なパイ料理"
     },
     {
         "id": 11,
         "name": "ニシンのパイ",
-        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie", "pumpkin","かぼちゃ","ニシン","パイ生地"],
+        "tags": ["fish", "yasai", "egg", "yaku", "siokarai", "other", "flower", "pie", "pumpkin"],
         "image": "photo/ニシンのパイ.png",
         "summary": "スタジオジブリ映画『魔女の宅急便』に登場する料理。スターゲイザーパイがモデルとか．．．？"
     },
     {
         "id": 12,
         "name": "フィッシュアンドチップス",
-        "tags": ["fish", "yasai", "ageru", "siokarai", "other", "flower", "potato","鱈","白身魚","ジャガイモ","フライドポテト"],
+        "tags": ["fish", "yasai", "ageru", "siokarai", "other", "flower", "potato"],
         "image": "photo/フィッシュアンドチップス.jpg",
         "summary": "イギリスの伝統的なフード。タラなどの白身魚のフライに、棒状のフライドポテトを添えたもの。イングランドではファストフードとして親しまれている。"
     },
@@ -1230,7 +1230,7 @@
        "id": 162,
        "name": "ニラ玉炒め",
        "tags": ["egg", "yasai", "rice", "itameru", "siokarai", "chinese", "卵", "ニラ", "鶏ガラスープの素", "醤油", "オイスターソース", "ごま油", "塩", "こしょう"],
-       "image":"photo/ニラ玉炒め.jpeg",
+       "image":"photo/ニラ玉炒め.jpg",
        "summary": "香り高いニラとふんわり仕上げた卵を手早く炒め合わせた、シンプルながらも旨味たっぷりでご飯によく合う中華の定番おかずです。"
     },
     {
@@ -1428,5 +1428,173 @@
        "tags": ["yasai", "rice", "yuderu", "taku", "siokarai", "japanese", "枝豆", "塩昆布", "ご飯"],
        "image":"photo/枝豆と塩昆布のおにぎり.jpg",
        "summary": "彩り鮮やかな枝豆と旨味たっぷりの塩昆布を混ぜ込んだ、食感も楽しいおにぎりです。"
-    }
+    },
+  {
+    "id": 197,
+    "name": "たまごサンド",
+    "tags": ["egg", "flower", "yuderu", "siokarai", "western", "食パン", "ゆで卵", "マヨネーズ", "塩", "こしょう"],
+    "image":"photo/たまごサンド.jpg",
+    "summary": "潰したゆで卵とマヨネーズを和えて食パンで挟んだ、家庭の定番サンドイッチです。"
+  },
+  {
+    "id": 198,
+    "name": "ハムチーズサンド",
+    "tags": ["meat", "flower", "siokarai", "western", "食パン", "ハム", "スライスチーズ", "バター", "マヨネーズ"],
+    "image":"photo/ハムチーズサンド.jpeg",
+    "summary": "ハムとチーズの塩気が相性抜群な、火を使わず手軽に作れるサンドイッチです。"
+  },
+  {
+    "id": 199,
+    "name": "BLTサンド",
+    "tags": ["meat", "yasai", "flower", "yaku", "siokarai", "western", "食パン", "ベーコン", "レタス", "トマト", "マヨネーズ"],
+    "image":"photo/BLTサンド.jpeg",
+    "summary": "カリカリに焼いたベーコンとフレッシュなレタス、トマトを挟んだボリューム満点のサンドイッチです。"
+  },
+  {
+    "id": 200,
+    "name": "ツナサンド",
+    "tags": ["fish", "yasai", "flower", "siokarai", "western", "食パン", "ツナ缶", "玉ねぎ", "マヨネーズ", "塩", "こしょう"],
+    "image":"photo/ツナサンド.jpg",
+    "summary": "油を切ったツナと刻み玉ねぎをマヨネーズで和えて挟んだ、飽きのこない味わいのサンドイッチです。"
+  },
+  {
+    "id": 201,
+    "name": "カツサンド",
+    "tags": ["meat", "yasai", "flower", "ageru", "amame", "siokarai", "japanese", "食パン", "とんかつ", "キャベツ", "とんかつソース", "からし"],
+    "image":"photo/カツサンド.jpg",
+    "summary": "揚げたてのとんかつと千切りキャベツにソースをたっぷり絡めて挟んだ、食べ応え抜群の和製サンドイッチです。"
+  },
+  {
+    "id": 202,
+    "name": "コロッケサンド",
+    "tags": ["yasai", "meat", "flower", "ageru", "amame", "siokarai", "japanese", "食パン", "コロッケ", "キャベツ", "中濃ソース", "マヨネーズ"],
+    "image":"photo/コロッケサンド.jpg",
+    "summary": "サクサクのポテトコロッケとシャキシャキのキャベツをソースと一緒に挟んだ懐かしい味わいのサンドイッチです。"
+  },
+  {
+    "id": 203,
+    "name": "エビカツサンド",
+    "tags": ["fish", "yasai", "flower", "ageru", "siokarai", "japanese", "食パン", "エビカツ", "キャベツ", "タルタルソース"],
+    "image":"photo/エビカツサンド.jpg",
+    "summary": "プリプリ食感のエビカツに濃厚なタルタルソースとキャベツを合わせて挟んだ満足感の高いサンドイッチです。"
+  },
+  {
+    "id": 204,
+    "name": "フルーツサンド",
+    "tags": ["flower", "amame", "japanese", "食パン", "いちご", "キウイ", "バナナ", "生クリーム", "砂糖"],
+    "image":"photo/フルーツサンド.jpg",
+    "summary": "旬のフルーツとたっぷりのホイップクリームを食パンで挟んだ、断面も華やかなデザートサンドイッチです。"
+  },
+  {
+    "id": 205,
+    "name": "厚焼き玉子サンド",
+    "tags": ["egg", "flower", "yaku", "amame", "siokarai", "japanese", "食パン", "卵", "だし汁", "マヨネーズ", "からし"],
+    "image":"photo/厚焼き玉子サンド.jpg",
+    "summary": "ジューシーに焼き上げた厚焼き玉子をからしマヨネーズを塗ったパンで挟んだ、関西風の定番サンドイッチです。"
+  },
+  {
+    "id": 206,
+    "name": "照り焼きチキンサンド",
+    "tags": ["meat", "yasai", "flower", "yaku", "amame", "siokarai", "japanese", "食パン", "鶏もも肉", "レタス", "醤油", "みりん", "砂糖", "マヨネーズ"],
+    "image":"photo/照り焼きチキンサンド.jpg",
+    "summary": "甘辛い照り焼きチキンとシャキシャキレタスにマヨネーズを合わせた、大人から子供まで人気のサンドイッチです。"
+  },
+  {
+    "id": 207,
+    "name": "ポテトサラダサンド",
+    "tags": ["yasai", "flower", "yuderu", "siokarai", "japanese", "食パン", "じゃがいも", "きゅうり", "にんじん", "マヨネーズ", "塩", "こしょう"],
+    "image":"photo/ポテトサラダサンド.jpg",
+    "summary": "手作りや市販のポテトサラダをたっぷり挟んだ、しっとりクリーミーな家庭の定番サンドイッチです。"
+  },
+  {
+    "id": 208,
+    "name": "ローストビーフサンド",
+    "tags": ["meat", "yasai", "flower", "yaku", "siokarai", "western", "食パン", "ローストビーフ", "レタス", "玉ねぎ", "わさび醤油", "マヨネーズ"],
+    "image":"photo/ローストビーフサンド.jpg",
+    "summary": "しっとりとしたローストビーフと野菜を挟んだ、少し贅沢な気分の時にぴったりのサンドイッチです。"
+  },
+  {
+    "id": 209,
+    "name": "ハムエッグホットサンド",
+    "tags": ["meat", "egg", "flower", "yaku", "siokarai", "western", "食パン", "ハム", "卵", "スライスチーズ", "バター"],
+    "image":"photo/ハムエッグホットサンド.jpg",
+    "summary": "ハムと目玉焼き、チーズを食パンに挟んで香ばしく焼き上げた、朝食にぴったりのホットサンドです。"
+  },
+  {
+    "id": 210,
+    "name": "バインミー",
+    "tags": ["meat", "yasai", "flower", "yaku", "siokarai", "suppai", "other", "フランスパン", "豚肉", "大根", "にんじん", "パクチー", "なます", "ナンプラー"],
+    "image":"photo/バインミー.jpg",
+    "summary": "柔らかいフランスパンに甘酸っぱいなますとお肉、パクチーを挟んだ、ベトナムの代表的なサンドイッチです。"
+  },
+  {
+    "id": 211,
+    "name": "焼きそばパン",
+    "tags": ["meat", "yasai", "flower", "noodles", "itameru", "amame", "siokarai", "japanese", "コッペパン", "中華麺", "豚こま切れ肉", "キャベツ", "焼きそばソース", "紅しょうが"],
+    "image":"photo/焼きそばパン.jpg",
+    "summary": "ソース焼きそばをコッペパンにたっぷり挟んだ、日本のパン屋や家庭で愛される炭水化物同士の定番惣菜パンです。"
+  },
+  {
+    "id": 212,
+    "name": "ホットドッグ",
+    "tags": ["meat", "yasai", "flower", "yaku", "yuderu", "siokarai", "suppai", "western", "ホットドッグ用パン", "ウインナー", "キャベツ", "ケチャップ", "粒マスタード"],
+    "image":"photo/ホットドッグ.jpg",
+    "summary": "ジューシーなソーセージを細長いパンに挟み、ケチャップとマスタードをかけて食べる手軽で定番のサンドイッチです。"
+  },
+  {
+    "id": 213,
+    "name": "クロックムッシュ",
+    "tags": ["meat", "flower", "yaku", "siokarai", "western", "食パン", "ハム", "ピザ用チーズ", "ホワイトソース", "バター"],
+    "image":"photo/クロックムッシュ.jpg",
+    "summary": "ハムとホワイトソースを挟んだパンにチーズをのせてこんがり焼き上げた、フランス発祥の温かいサンドイッチです。"
+  },
+  {
+    "id": 214,
+    "name": "アボカドシュリンプサンド",
+    "tags": ["fish", "yasai", "flower", "yuderu", "siokarai", "western", "食パン", "むきえび", "アボカド", "レタス", "マヨネーズ", "レモン汁"],
+    "image":"photo/アボカドシュリンプサンド.jpg",
+    "summary": "茹でたプリプリのエビと濃厚なアボカドをマヨネーズで和えて挟んだ、女性にも人気のサンドイッチです。"
+  },
+  {
+    "id": 215,
+    "name": "スモークサーモンとクリームチーズのサンド",
+    "tags": ["fish", "yasai", "flower", "siokarai", "western", "食パン", "スモークサーモン", "クリームチーズ", "玉ねぎ", "レタス", "レモン汁"],
+    "image":"photo/スモークサーモンとクリームチーズのサンド.jpg",
+    "summary": "スモークサーモンの塩気と濃厚なクリームチーズ、スライスオニオンが絶妙にマッチするおしゃれなサンドイッチです。"
+  },
+  {
+    "id": 216,
+    "name": "ハンバーガー",
+    "tags": ["meat", "yasai", "flower", "yaku", "amame", "siokarai", "western", "バンズ", "牛ひき肉", "玉ねぎ", "レタス", "トマト", "ケチャップ", "マヨネーズ"],
+    "image":"photo/ハンバーガー.jpg",
+    "summary": "ジューシーに焼き上げたパティとフレッシュな野菜をバンズで挟んだ、家庭でも本格的に作れる王道サンドイッチです。"
+  },
+  {
+    "id": 217,
+    "name": "フィッシュフライサンド",
+    "tags": ["fish", "yasai", "flower", "ageru", "siokarai", "western", "バンズ", "白身魚フライ", "レタス", "スライスチーズ", "タルタルソース"],
+    "image":"photo/フィッシュフライサンド.jpg",
+    "summary": "サクッと揚げた白身魚フライにタルタルソースとチーズを合わせて挟んだ、ファストフード風のサンドイッチです。"
+  },
+  {
+    "id": 218,
+    "name": "おでん",
+    "tags": ["egg", "yasai", "niru", "siokarai", "japanese", "rice", "大根", "卵", "こんにゃく", "ちくわ", "だし", "醤油", "みりん"],
+    "image":"photo/おでん.jpg",
+    "summary": "大根や卵、練り物などの具材を醤油ベースの出汁でじっくり煮込んだ日本の定番鍋料理です。"
+  },
+  {
+    "id": 219,
+    "name": "クリームシチュー",
+    "tags": ["meat", "yasai", "niru", "amame", "western", "rice", "鶏肉", "じゃがいも", "にんじん", "玉ねぎ", "牛乳", "バター", "小麦粉"],
+    "image":"photo/クリームシチュー.jpg",
+    "summary": "鶏肉とゴロゴロ野菜を濃厚でクリーミーなホワイトソースで煮込んだ、家庭の定番洋食です。"
+  },
+  {
+    "id": 220,
+    "name": "照り焼きハンバーグ",
+    "tags": ["meat", "yasai", "yaku", "amame", "japanese", "rice", "合いびき肉", "玉ねぎ", "卵", "パン粉", "醤油", "みりん", "砂糖"],
+    "image":"photo/照り焼きハンバーグ.jpg",
+    "summary": "ふっくら焼き上げたハンバーグに、甘辛い照り焼きタレをたっぷり絡めたご飯が進む一品です。"
+  }
 ]
