@@ -178,7 +178,7 @@
     {
         "id": 12,
         "name": "フィッシュアンドチップス",
-        "tags": ["fish", "yasai", "ageru", "siokarai", "other", "flower", "potato"],
+        "tags": ["fish", "yasai", "ageru", "siokarai", "other", "flower", "potato","鱈","白身魚","ジャガイモ","フライドポテト"],
         "image": "photo/フィッシュアンドチップス.jpg",
         "summary": "イギリスの伝統的なフード。タラなどの白身魚のフライに、棒状のフライドポテトを添えたもの。イングランドではファストフードとして親しまれている。"
     },
