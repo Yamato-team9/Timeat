@@ -1627,7 +1627,6 @@
                 quotaBox.innerHTML = '⚠️ 本日のAI提案上限に達しました。時間をおいてから再度お試しください<br>（下の登録レシピはそのままご覧いただけます）';
                 quotaBox.style.cursor = 'default';
                 body.appendChild(quotaBox);
-
             } else if (aiState === 'error') {
                 body.appendChild(createElement('h3', '✨ AIが提案したレシピ', 'section-title'));
                 const retryBtn = createElement('button', '⚠️ AI提案の取得に失敗しました（タップして再試行）', 'ai-retry-btn');
@@ -1800,6 +1799,22 @@
             }
         }
 
+        // ★ 外部レシピ検索用に修飾語を取り除いて短い料理名を抽出する関数
+        // 例：「ふわふわ卵のオムレツそば」→「オムレツそば」
+        function getShortRecipeName(fullName) {
+            let name = String(fullName || '').trim();
+            // 装飾記号を除去
+            name = name.replace(/【.*?】/g, '').replace(/[！!？?♪★☆]/g, '').trim();
+            // 先頭の「〇〇の」（4文字以上の修飾語＋「の」）を除去
+            const parts = name.split('の');
+            if (parts.length >= 2 && parts[0].length >= 4 && parts[parts.length - 1].length >= 2) {
+                name = parts[parts.length - 1].trim();
+            }
+            // 先頭に残りやすい修飾形容詞を除去
+            name = name.replace(/^(ふわふわ|とろとろ|とろ〜り|サクサク|パリパリ|ジューシー|絶品|簡単|時短|やみつき|濃厚|さっぱり|ピリ辛|本格|特製|黄金の)+/, '').trim();
+            return name || fullName;
+        }
+
         // ★ 料理の1段階目詳細画面
         function showDetail(recipe, isAi) {
             currentModalView = 'detail';
@@ -1840,12 +1855,17 @@
 
             body.appendChild(createElement('p', recipe.summary));
 
-            const q = encodeURIComponent(recipe.name);
+            // 外部検索ボタン（略した料理名のみを検索窓に入れる＋Google検索追加）
+            const shortName = getShortRecipeName(recipe.name);
+            const q = encodeURIComponent(shortName);
+            const googleQ = encodeURIComponent(shortName + ' レシピ');
+
             const linkBox = createElement('div', '', 'external-search-box');
             linkBox.innerHTML = `
                 <a href="https://cookpad.com/jp/search/${q}" target="_blank" rel="noopener noreferrer" class="external-link-btn">🍳 クックパッドで検索</a>
                 <a href="https://www.kurashiru.com/search?query=${q}" target="_blank" rel="noopener noreferrer" class="external-link-btn">🎬 クラシルで検索</a>
                 <a href="https://delishkitchen.tv/search?q=${q}" target="_blank" rel="noopener noreferrer" class="external-link-btn">🥗 デリッシュキッチンで検索</a>
+                <a href="https://www.google.com/search?q=${googleQ}" target="_blank" rel="noopener noreferrer" class="external-link-btn">🔍 Googleで検索</a>
             `;
             body.appendChild(linkBox);
 
